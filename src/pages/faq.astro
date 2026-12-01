@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import FaqList from '../components/sections/FaqList.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { faq } from '../data/faq';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Layout title="FAQ" description="Answers to common questions about booking with AHYNAILS: preparation, appointment length, nail art pricing, deposits and rescheduling.">
+  <PageHeader eyebrow="FAQ" title="Good to know" script="questions, answered" flower="sprig" />
+  <div class="mx-auto max-w-4xl px-5 pb-16 sm:px-10 lg:px-16">
+    <FaqList />
+    <p class="mt-10 text-sm text-charcoal/80">Still wondering about something? <a href="/contact" class="link-underline font-medium text-botanical">Get in touch</a>.</p>
+  </div>
+  <FinalCta />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Layout>

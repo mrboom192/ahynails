@@ -1,0 +1,30 @@
+---
+import Botanical from '../art/Botanical.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  script?: string;
+  align?: 'left' | 'center';
+  as?: 'h1' | 'h2';
+  id?: string;
+  class?: string;
+}
+const { eyebrow, title, script, align = 'left', as: Tag = 'h2', id, class: cls = '' } = Astro.props;
+---
+
+<header class:list={['relative', align === 'center' ? 'text-center mx-auto' : '', cls]} data-reveal>
+  {
+    eyebrow && (
+      <p class:list={['eyebrow mb-4 flex items-center gap-2', align === 'center' && 'justify-center']}>
+        <Botanical kind="sparkle" class="h-3 w-3 text-orchid" />
+        {eyebrow}
+      </p>
+    )
+  }
+  <Tag id={id} class="display text-[clamp(2.6rem,7vw,5.25rem)]">
+    {title}
+  </Tag>
+  {script && <p class="script -mt-1 text-[clamp(1.7rem,4vw,2.6rem)] text-orchid-deep">{script}</p>}
+  <slot />
+</header>

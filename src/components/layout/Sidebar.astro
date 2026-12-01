@@ -1,0 +1,157 @@
+---
+/**
+ * Desktop: persistent, collapsible left sidebar (≥ lg).
+ * Collapse state persists in localStorage and is applied pre-paint in <head>.
+ */
+import { navigation, site } from '../../data/site';
+import Wordmark from '../ui/Wordmark.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import Icon from '../ui/Icon.astro';
+import Botanical from '../art/Botanical.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-40 hidden lg:block" aria-label="Site">
+  <div class="sidebar-inner relative flex h-full flex-col overflow-hidden border-r border-botanical/15 bg-ivory/90 backdrop-blur-md">
+    <!-- Collapsed rail -->
+    <div class="rail absolute inset-0 flex flex-col items-center justify-between py-7">
+      <a href="/" class="font-serif text-3xl font-medium text-botanical" aria-label="AHYNAILS home">
+        A<span class="italic font-light">n</span>
+      </a>
+      <p class="rail-text eyebrow">{site.tagline}</p>
+      <div class="flex flex-col items-center gap-5">
+        <a href="/book" class="grid h-11 w-11 place-items-center rounded-full bg-botanical text-ivory hover:bg-olive-ink" aria-label="Book appointment">
+          <Icon name="calendar" class="h-5 w-5" />
+        </a>
+        <SocialLinks class="flex flex-col items-center gap-4" iconClass="h-5 w-5" />
+      </div>
+    </div>
+
+    <!-- Expanded panel -->
+    <div class="panel flex h-full flex-col px-8 pb-8 pt-9">
+      <a href="/" class="block" aria-label="AHYNAILS home">
+        <Wordmark size="sm" class="text-[2.1rem]!" />
+      </a>
+      <p class="eyebrow mt-3 text-[0.62rem]!">{site.tagline}</p>
+
+      <nav aria-label="Main" class="mt-10">
+        <ul class="space-y-1.5">
+          {
+            navigation.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={['nav-link group flex items-center gap-3 py-1 font-serif text-[1.4rem] leading-tight', { 'is-active': isActive(item.href) }]}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  <Botanical kind="sparkle" class="nav-star h-2.5 w-2.5 shrink-0 text-orchid" />
+                  <span class="link-underline">{item.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="mt-auto space-y-6">
+        <Botanical kind="orchid" class="sway -mb-2 ml-auto h-20 w-20 opacity-90" />
+        <a href="/book" class="btn btn-primary w-full">Book Appointment</a>
+        <SocialLinks />
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="collapse-btn absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full text-olive-ink transition-colors hover:bg-blush"
+      aria-controls="sidebar"
+      aria-expanded="true"
+      data-sidebar-toggle
+    >
+      <Icon name="sidebar" class="h-[18px] w-[18px]" />
+      <span class="sr-only" data-label>Collapse sidebar</span>
+    </button>
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    width: var(--sidebar-w);
+    transition: width 0.55s var(--ease-petal);
+  }
+  .panel,
+  .rail {
+    transition: opacity 0.4s var(--ease-petal), transform 0.55s var(--ease-petal), visibility 0.4s;
+  }
+  .rail {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-12px);
+  }
+  .rail-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.6rem;
+  }
+  :global(html[data-sidebar='collapsed']) .sidebar {
+    width: var(--sidebar-w-collapsed);
+  }
+  :global(html[data-sidebar='collapsed']) .panel {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-24px);
+  }
+  :global(html[data-sidebar='collapsed']) .rail {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  :global(html[data-sidebar='collapsed']) .collapse-btn {
+    right: 50%;
+    transform: translateX(50%);
+    top: 4.75rem;
+  }
+  .panel {
+    width: var(--sidebar-w);
+  }
+  .nav-link {
+    color: var(--color-botanical);
+  }
+  .nav-star {
+    opacity: 0;
+    transform: scale(0.4) rotate(-45deg);
+    transition: opacity 0.35s, transform 0.45s var(--ease-petal);
+  }
+  .nav-link:hover .nav-star,
+  .nav-link.is-active .nav-star {
+    opacity: 1;
+    transform: none;
+  }
+  .nav-link.is-active {
+    font-style: italic;
+    color: var(--color-orchid-deep);
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const btn = document.querySelector<HTMLButtonElement>('[data-sidebar-toggle]');
+  const label = btn?.querySelector('[data-label]');
+  const sync = () => {
+    const collapsed = root.dataset.sidebar === 'collapsed';
+    btn?.setAttribute('aria-expanded', String(!collapsed));
+    if (label) label.textContent = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+    document.querySelector('#sidebar .panel')?.toggleAttribute('inert', collapsed);
+    document.querySelector('#sidebar .rail')?.toggleAttribute('inert', !collapsed);
+  };
+  btn?.addEventListener('click', () => {
+    const next = root.dataset.sidebar === 'collapsed' ? 'expanded' : 'collapsed';
+    root.dataset.sidebar = next;
+    try {
+      localStorage.setItem('ahy:sidebar', next);
+    } catch {}
+    sync();
+  });
+  sync();
+</script>

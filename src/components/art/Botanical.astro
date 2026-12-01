@@ -1,0 +1,146 @@
+---
+/**
+ * Hand-drawn botanical motifs (inline SVG, no image requests).
+ * Decorative by default (aria-hidden).
+ */
+interface Props {
+  kind: 'orchid' | 'sprig' | 'lily' | 'sparkle' | 'blossom' | 'leaf';
+  class?: string;
+  /** Colourway for petals. */
+  tone?: 'pink' | 'green' | 'cream';
+  style?: string;
+}
+const { kind, class: cls = '', tone = 'pink', style } = Astro.props;
+const uid = `b${Math.random().toString(36).slice(2, 8)}`;
+const petal = {
+  pink: ['#f6e3e4', '#e5b2c6', '#c27c95'],
+  green: ['#e3ead8', '#c6d1b7', '#75865c'],
+  cream: ['#fbf3ea', '#ead8c6', '#b79c84'],
+}[tone];
+---
+
+{
+  kind === 'orchid' && (
+    <svg class={cls} style={style} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id={`${uid}-g`} cx="50%" cy="50%" r="60%">
+          <stop offset="0" stop-color={petal[0]} />
+          <stop offset="1" stop-color={petal[1]} />
+        </radialGradient>
+      </defs>
+      <g fill={`url(#${uid}-g)`} stroke={petal[2]} stroke-width="0.9" stroke-linejoin="round">
+        <path d="M100 98 C82 70 84 30 100 16 C116 30 118 70 100 98Z" />
+        <path d="M100 102 C78 118 54 150 44 172 C68 168 92 140 100 102Z" />
+        <path d="M100 102 C122 118 146 150 156 172 C132 168 108 140 100 102Z" />
+        <path d="M98 100 C70 58 22 60 14 92 C12 124 62 130 98 100Z" />
+        <path d="M102 100 C130 58 178 60 186 92 C188 124 138 130 102 100Z" />
+      </g>
+      <g fill="none" stroke={petal[2]} stroke-width="0.6" opacity="0.55" stroke-linecap="round">
+        <path d="M96 99 C72 86 44 84 22 92" />
+        <path d="M96 101 C72 104 46 112 26 114" />
+        <path d="M104 99 C128 86 156 84 178 92" />
+        <path d="M104 101 C128 104 154 112 174 114" />
+        <path d="M100 94 C99 70 99 46 100 24" />
+      </g>
+      <path d="M100 104 C86 110 82 134 100 146 C118 134 114 110 100 104Z" fill="#d996af" stroke="#a4566f" stroke-width="0.8" />
+      <path d="M94 112 Q100 122 106 112" fill="none" stroke="#fff6" stroke-width="1.2" />
+      <circle cx="100" cy="102" r="5" fill="#f3e9a8" stroke="#b9a76a" stroke-width="0.6" />
+    </svg>
+  )
+}
+
+{
+  kind === 'blossom' && (
+    <svg class={cls} style={style} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <g fill={petal[1]} stroke={petal[2]} stroke-width="0.8">
+        {[0, 72, 144, 216, 288].map((a) => (
+          <path transform={`rotate(${a} 50 50)`} d="M50 48 C38 36 36 16 50 10 C64 16 62 36 50 48Z" />
+        ))}
+      </g>
+      <circle cx="50" cy="50" r="6" fill="#f3e9a8" stroke="#b9a76a" stroke-width="0.6" />
+      {[0, 60, 120, 180, 240, 300].map((a) => (
+        <circle transform={`rotate(${a} 50 50)`} cx="50" cy="40" r="1.2" fill={petal[2]} />
+      ))}
+    </svg>
+  )
+}
+
+{
+  kind === 'lily' && (
+    <svg class={cls} style={style} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={`${uid}-l`} x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#f3e9a8" />
+          <stop offset="0.35" stop-color={petal[1]} />
+          <stop offset="1" stop-color={petal[0]} />
+        </linearGradient>
+      </defs>
+      <g transform="translate(100 104)" fill={`url(#${uid}-l)`} stroke={petal[2]} stroke-width="0.8">
+        {[0, 60, 120, 180, 240, 300].map((a) => (
+          <path transform={`rotate(${a})`} d="M0 0 C16 -22 14 -62 0 -92 C-14 -62 -16 -22 0 0Z" />
+        ))}
+      </g>
+      <g transform="translate(100 104)" fill={petal[2]}>
+        {[0, 60, 120, 180, 240, 300].map((a) => (
+          <g transform={`rotate(${a})`}>
+            <circle cx="-2" cy="-30" r="1.4" />
+            <circle cx="3" cy="-38" r="1.1" />
+            <circle cx="-1" cy="-46" r="1" />
+          </g>
+        ))}
+      </g>
+      <g transform="translate(100 104)" stroke="#75865c" stroke-width="0.9" fill="none">
+        {[-40, -15, 15, 40].map((a) => (
+          <g transform={`rotate(${a})`}>
+            <path d="M0 0 L0 -42" />
+            <ellipse cx="0" cy="-45" rx="2.4" ry="4.5" fill="#b0623f" stroke="none" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  )
+}
+
+{
+  kind === 'sprig' && (
+    <svg class={cls} style={style} viewBox="0 0 200 260" aria-hidden="true" focusable="false">
+      <path d="M40 255 C70 200 92 140 150 18" fill="none" stroke="#75865c" stroke-width="1.4" stroke-linecap="round" />
+      <g fill="#c6d1b7" stroke="#75865c" stroke-width="0.8">
+        <path transform="translate(58 214) rotate(-150)" d="M0 0 C10 -13 32 -13 44 0 C32 13 10 13 0 0Z" />
+        <path transform="translate(66 196) rotate(-30)" d="M0 0 C10 -13 32 -13 44 0 C32 13 10 13 0 0Z" />
+        <path transform="translate(82 160) rotate(-160)" d="M0 0 C10 -12 28 -12 40 0 C28 12 10 12 0 0Z" />
+        <path transform="translate(90 144) rotate(-28)" d="M0 0 C10 -12 28 -12 40 0 C28 12 10 12 0 0Z" />
+        <path transform="translate(108 108) rotate(-165)" d="M0 0 C8 -10 24 -10 34 0 C24 10 8 10 0 0Z" />
+        <path transform="translate(116 92) rotate(-30)" d="M0 0 C8 -10 24 -10 34 0 C24 10 8 10 0 0Z" />
+        <path transform="translate(132 58) rotate(-170)" d="M0 0 C6 -8 18 -8 26 0 C18 8 6 8 0 0Z" />
+      </g>
+      <g fill="none" stroke="#75865c" stroke-width="0.5" opacity="0.7">
+        <path transform="translate(58 214) rotate(-150)" d="M2 0 L42 0" />
+        <path transform="translate(66 196) rotate(-30)" d="M2 0 L42 0" />
+        <path transform="translate(82 160) rotate(-160)" d="M2 0 L38 0" />
+        <path transform="translate(90 144) rotate(-28)" d="M2 0 L38 0" />
+      </g>
+      <g fill={petal[1]} stroke={petal[2]} stroke-width="0.7">
+        <ellipse cx="150" cy="16" rx="6" ry="9" transform="rotate(30 150 16)" />
+        <ellipse cx="140" cy="40" rx="4.5" ry="7" transform="rotate(50 140 40)" />
+      </g>
+    </svg>
+  )
+}
+
+{
+  kind === 'leaf' && (
+    <svg class={cls} style={style} viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+      <path d="M4 30 C30 2 86 2 116 30 C86 58 30 58 4 30Z" fill={petal[1]} stroke={petal[2]} stroke-width="0.9" />
+      <path d="M8 30 L112 30 M40 30 L56 16 M40 30 L56 44 M70 30 L84 18 M70 30 L84 42" fill="none" stroke={petal[2]} stroke-width="0.6" opacity="0.7" />
+    </svg>
+  )
+}
+
+{
+  kind === 'sparkle' && (
+    <svg class={cls} style={style} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 0 C12.8 8 16 11.2 24 12 C16 12.8 12.8 16 12 24 C11.2 16 8 12.8 0 12 C8 11.2 11.2 8 12 0Z" fill="currentColor" />
+    </svg>
+  )
+}

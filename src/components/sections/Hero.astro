@@ -1,0 +1,83 @@
+---
+import { site } from '../../data/site';
+import { featuredGallery } from '../../data/gallery';
+import Wordmark from '../ui/Wordmark.astro';
+import NailArt from '../art/NailArt.astro';
+import Botanical from '../art/Botanical.astro';
+import Icon from '../ui/Icon.astro';
+
+const [a, b, c] = featuredGallery;
+---
+
+<section class="hero relative overflow-hidden px-5 pb-20 pt-8 sm:px-10 lg:px-16 lg:pb-28 lg:pt-14" aria-labelledby="hero-title">
+  <Botanical kind="lily" class="parallax-fast pointer-events-none absolute -right-24 -top-16 h-[22rem] w-[22rem] opacity-50 sm:h-[30rem] sm:w-[30rem]" />
+  <Botanical kind="sprig" class="parallax-slow pointer-events-none absolute -left-12 top-[45%] hidden h-80 w-60 opacity-40 md:block" />
+
+  <div class="relative mx-auto max-w-7xl">
+    <div class="flex items-center justify-between gap-4">
+      <p class="eyebrow flex items-center gap-2">
+        <Botanical kind="sparkle" class="h-3 w-3 text-orchid" />
+        {site.tagline}
+      </p>
+      <p class="eyebrow hidden sm:block">Est. studio · By appointment</p>
+    </div>
+
+    <h1 id="hero-title" class="@container mt-6 sm:mt-8" data-hero-in>
+      <Wordmark size="xl" signature />
+      <span class="sr-only"> — {site.tagline}</span>
+    </h1>
+
+    <div class="mt-14 grid items-center gap-16 lg:mt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+      <div class="relative z-10 max-w-lg" data-hero-in style="--reveal-delay:.15s">
+        <p class="font-serif text-[clamp(2.3rem,5.4vw,4rem)] font-light italic leading-[1] text-botanical">
+          {site.headline}
+        </p>
+        <p class="mt-6 max-w-md text-[0.98rem] leading-relaxed text-charcoal/80">
+          Custom Gel-X, structured gel and hand-painted nail art — florals, swirls, charms and soft little details designed
+          around you, in a calm one-on-one studio.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href="/book" class="btn btn-primary">Book Appointment</a>
+          <a href="#showcase" class="group inline-flex items-center gap-2 text-sm font-medium tracking-wide text-botanical">
+            <span class="link-underline">Explore the gallery</span>
+            <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Scrapbook collage -->
+      <div class="collage relative mx-auto aspect-[1/1.05] w-full max-w-[38rem]" aria-label="Featured nail sets">
+        <figure class="polaroid absolute left-[4%] top-[2%] w-[56%] rotate-[-4deg]" data-hero-in style="--reveal-delay:.2s">
+          <span class="tape -top-3 left-1/2 -translate-x-1/2 rotate-[-3deg]"></span>
+          <div class="aspect-[4/5]"><NailArt image={a.image} alt={a.alt} motifs={a.motifs} tint="blush" loading="eager" showLabel={false} sizes="(min-width:1024px) 22rem, 55vw" /></div>
+          <figcaption class="script absolute bottom-1.5 left-4 text-2xl text-botanical">{a.title}</figcaption>
+        </figure>
+
+        <figure class="polaroid absolute right-[1%] top-[12%] w-[44%] rotate-[5deg]" data-hero-in style="--reveal-delay:.35s">
+          <span class="tape tape-pink -top-3 right-4 rotate-[8deg]"></span>
+          <div class="aspect-[3/4]"><NailArt image={b.image} alt={b.alt} motifs={b.motifs} tint="pistachio" loading="eager" showLabel={false} sizes="(min-width:1024px) 17rem, 44vw" /></div>
+          <figcaption class="script absolute bottom-1.5 left-4 text-2xl text-botanical">{b.title}</figcaption>
+        </figure>
+
+        <figure class="polaroid absolute bottom-[1%] left-[33%] w-[40%] rotate-[2deg]" data-hero-in style="--reveal-delay:.5s">
+          <div class="aspect-square"><NailArt image={c.image} alt={c.alt} motifs={c.motifs} tint="sage" showLabel={false} sizes="(min-width:1024px) 15rem, 40vw" /></div>
+          <figcaption class="script absolute bottom-1.5 left-4 text-2xl text-botanical">{c.title}</figcaption>
+        </figure>
+
+        <!-- Colour swatch card, a nod to the mood board -->
+        <div class="absolute bottom-[10%] left-0 w-[24%] min-w-24 rotate-[-7deg] bg-[#fffdf7] p-1.5 pb-3 shadow-[0_12px_30px_-18px_rgb(48_46_41/.35)]" data-hero-in style="--reveal-delay:.6s" aria-hidden="true">
+          <div class="aspect-square bg-pistachio"></div>
+          <p class="mt-2 px-1 text-[0.5rem] font-medium uppercase tracking-[0.18em] text-charcoal sm:text-[0.55rem]">AHY 13-0521</p>
+          <p class="px-1 font-serif text-[0.75rem] italic text-charcoal/80 sm:text-sm">Pistachio</p>
+        </div>
+
+        <Botanical kind="orchid" class="sway absolute -top-[6%] right-[30%] h-[24%] w-[24%]" />
+        <Botanical kind="blossom" class="absolute bottom-[22%] right-[4%] h-[13%] w-[13%] rotate-12" />
+        <Botanical kind="sparkle" class="absolute left-[60%] top-[0%] h-5 w-5 text-orchid" />
+        <Botanical kind="sparkle" class="absolute bottom-[6%] right-[18%] h-3.5 w-3.5 text-sage" />
+        <p class="script absolute -bottom-6 right-[2%] rotate-[-6deg] text-[1.7rem] text-orchid-deep sm:text-3xl" aria-hidden="true">fresh set, fresh mood</p>
+        <p class="placeholder-chip absolute -top-5 left-[6%]">Placeholder art · photos coming</p>
+      </div>
+    </div>
+  </div>
+</section>

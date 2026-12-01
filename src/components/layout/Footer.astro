@@ -1,0 +1,68 @@
+---
+import { navigation, site } from '../../data/site';
+import Wordmark from '../ui/Wordmark.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import Icon from '../ui/Icon.astro';
+import Botanical from '../art/Botanical.astro';
+
+const year = new Date().getFullYear();
+const { email, phone, area } = site.contact;
+---
+
+<footer class="relative overflow-hidden border-t border-botanical/15 bg-cream/40 px-6 pb-10 pt-20 sm:px-10 lg:px-16">
+  <Botanical kind="lily" class="parallax-slow pointer-events-none absolute -right-16 -top-10 h-72 w-72 opacity-40" />
+  <div class="relative mx-auto grid max-w-6xl gap-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div>
+      <Wordmark size="md" signature />
+      <p class="mt-10 max-w-xs text-sm leading-relaxed text-charcoal/80">{site.description}</p>
+      <SocialLinks class="mt-6 flex items-center gap-5 text-botanical" />
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="eyebrow mb-5 font-sans! text-[0.68rem]!">Explore</h2>
+      <ul class="space-y-2.5 text-sm">
+        {navigation.map((n) => <li><a class="link-underline" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="eyebrow mb-5 font-sans! text-[0.68rem]!">Contact</h2>
+      <ul class="space-y-3 text-sm">
+        {email && (
+          <li class="flex items-center gap-2.5"><Icon name="mail" class="h-4 w-4" /><a class="link-underline" href={`mailto:${email}`}>{email}</a></li>
+        )}
+        {phone && (
+          <li class="flex items-center gap-2.5"><Icon name="phone" class="h-4 w-4" /><a class="link-underline" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></li>
+        )}
+        {area && <li class="flex items-center gap-2.5"><Icon name="pin" class="h-4 w-4" />{area}</li>}
+        {!email && !phone && !area && (
+          <li class="text-charcoal/70">Contact details coming soon. <a class="link-underline text-botanical" href="/contact">Get in touch</a></li>
+        )}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="eyebrow mb-5 font-sans! text-[0.68rem]!">Hours</h2>
+      {
+        site.hours ? (
+          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+            {site.hours.map((h) => (
+              <>
+                <dt class="text-charcoal/70">{h.day}</dt>
+                <dd>{h.hours}</dd>
+              </>
+            ))}
+          </dl>
+        ) : (
+          <p class="text-sm text-charcoal/80">By appointment only. Available times are shown when you book.</p>
+        )
+      }
+      <a href="/policies" class="link-underline mt-5 inline-block text-sm text-botanical">Booking policies</a>
+    </div>
+  </div>
+
+  <div class="relative mx-auto mt-16 flex max-w-6xl flex-col gap-3 border-t border-botanical/15 pt-6 text-xs text-charcoal/70 sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} AHYNAILS · Nail artistry by {site.artist}</p>
+    <p class="script text-xl text-orchid-deep">made with love, one nail at a time</p>
+  </div>
+</footer>

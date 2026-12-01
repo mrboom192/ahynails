@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import ServicesMenu from '../components/sections/ServicesMenu.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { serviceCategories } from '../data/services';
+---
+
+<Layout title="Services & Prices" description="Gel-X extensions, structured gel manicures, custom hand-painted and 3D nail art by Amy Nguyen. Services, starting prices and appointment durations.">
+  <PageHeader
+    eyebrow="Services & Prices"
+    title="The menu"
+    script="choose your little luxury"
+    intro="Prices are starting points — the final total depends on length, shape and how detailed your art is. Not sure what to book? Choose the closest service and send your inspiration photos."
+  >
+    <nav aria-label="Service categories" class="mt-10">
+      <ul class="flex flex-wrap gap-2.5">
+        {serviceCategories.map((c) => (
+          <li><a href={`#${c.id}`} class="inline-block rounded-full border border-botanical/25 px-4 py-2 text-sm transition-colors hover:bg-botanical hover:text-ivory">{c.name}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </PageHeader>
+  <div class="mx-auto max-w-6xl px-5 pb-12 sm:px-10 lg:px-16">
+    <ServicesMenu variant="full" />
+  </div>
+  <FinalCta />
+</Layout>

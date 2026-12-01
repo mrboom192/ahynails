@@ -1,0 +1,82 @@
+---
+import { about } from '../../data/about';
+import { approvals, site } from '../../data/site';
+import Botanical from '../art/Botanical.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import DraftNotice from '../ui/DraftNotice.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+// TODO(Amy's portrait): add the photo to src/assets/amy.jpg, then:
+//   import { Image } from 'astro:assets';
+//   import portrait from '../../assets/amy.jpg';
+// and replace the placeholder <div class="portrait-placeholder"> below with
+//   <Image src={portrait} alt="Amy Nguyen, nail artist, in her studio" widths={[400, 800]} sizes="(min-width:1024px) 26rem, 80vw" class="h-full w-full object-cover" />
+
+interface Props {
+  /** 'teaser' on the homepage, 'full' on /about */
+  variant?: 'teaser' | 'full';
+  headingLevel?: 'h1' | 'h2';
+}
+const { variant = 'teaser', headingLevel = 'h2' } = Astro.props;
+---
+
+<section class="relative overflow-hidden px-5 py-24 sm:px-10 lg:px-16 lg:py-32" aria-labelledby="about-title">
+  <div class="relative mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[0.85fr_1fr] lg:gap-24">
+    <!-- Arched portrait -->
+    <div class="relative mx-auto w-full max-w-[24rem]" data-reveal>
+      <div class="arch relative aspect-[3/4] overflow-hidden border border-botanical/25 bg-blush p-3">
+        <div class="arch portrait-placeholder relative grid h-full w-full place-items-center overflow-hidden bg-gradient-to-b from-blush to-pistachio/70">
+          <Botanical kind="orchid" class="absolute left-1/2 top-[18%] h-[46%] w-[70%] -translate-x-1/2" />
+          <Botanical kind="sprig" class="absolute -bottom-6 -left-6 h-1/2 w-1/2 opacity-80" />
+          <Botanical kind="leaf" tone="green" class="absolute bottom-[12%] right-[6%] h-10 w-20 rotate-[-25deg]" />
+          <div class="absolute inset-x-0 bottom-[14%] text-center">
+            <p class="script text-4xl text-botanical">Amy</p>
+            <p class="placeholder-chip mt-3">Portrait coming soon</p>
+          </div>
+        </div>
+      </div>
+      <Botanical kind="blossom" class="parallax-slow absolute -right-6 top-10 h-16 w-16" />
+      <Botanical kind="sparkle" class="absolute -left-3 top-1/3 h-5 w-5 text-orchid" />
+      <p class="eyebrow absolute -right-2 bottom-12 origin-bottom-right rotate-90 whitespace-nowrap text-[0.6rem]!">{site.artist} · Nail artist</p>
+    </div>
+
+    <div>
+      <SectionHeading eyebrow="About Amy" title={about.heading} script="hello, lovely" as={headingLevel} id="about-title" />
+      <DraftNotice show={!approvals.bio} class="mt-8">Placeholder bio — replace with Amy’s approved introduction in <code>src/data/about.ts</code>.</DraftNotice>
+      <div class="mt-8 space-y-5 text-[1rem] leading-relaxed text-charcoal/85" data-reveal>
+        <p class="font-serif text-2xl leading-snug text-botanical">{about.intro}</p>
+        {(variant === 'full' ? about.paragraphs : about.paragraphs.slice(0, 1)).map((p) => <p>{p}</p>)}
+      </div>
+
+      <ul class="mt-10 grid gap-6 border-y border-botanical/15 py-8 sm:grid-cols-3" data-reveal>
+        {
+          about.values.map((v) => (
+            <li>
+              <p class="font-serif text-2xl italic text-botanical">{v.title}</p>
+              <p class="mt-1 text-sm text-charcoal/75">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5" data-reveal>
+        <a href="/book" class="btn btn-primary">Book with Amy</a>
+        {
+          variant === 'teaser' && (
+            <a href="/about" class="group inline-flex items-center gap-2 text-sm font-medium text-botanical">
+              <span class="link-underline">More about Amy</span>
+              <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+          )
+        }
+        <SocialLinks class="flex items-center gap-5 text-botanical" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .arch {
+    border-radius: 999px 999px 1.5rem 1.5rem;
+  }
+</style>

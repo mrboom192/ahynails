@@ -1,0 +1,22 @@
+---
+import Botanical from '../art/Botanical.astro';
+---
+
+<section class="relative overflow-hidden px-5 py-28 sm:px-10 lg:py-40" aria-labelledby="cta-title">
+  <div class="absolute inset-x-4 inset-y-6 rounded-[3rem] bg-gradient-to-br from-blush via-ivory to-pistachio/60 sm:inset-x-10 lg:inset-x-16" aria-hidden="true"></div>
+  <Botanical kind="orchid" class="parallax-fast pointer-events-none absolute -left-8 top-10 h-44 w-44 sm:left-16 sm:h-56 sm:w-56" />
+  <Botanical kind="lily" class="parallax-slow pointer-events-none absolute -right-10 bottom-4 h-52 w-52 opacity-80 sm:right-16 sm:h-72 sm:w-72" />
+  <Botanical kind="sprig" class="pointer-events-none absolute bottom-6 left-[18%] hidden h-40 w-32 opacity-60 md:block" />
+
+  <div class="relative mx-auto max-w-3xl text-center" data-reveal>
+    <p class="eyebrow">Book Appointment</p>
+    <h2 id="cta-title" class="display mt-5 text-[clamp(3rem,9vw,6.5rem)]">
+      Your next <em class="font-light">favorite</em> set awaits.
+    </h2>
+    <p class="script mt-4 text-[clamp(1.8rem,4vw,2.6rem)] text-orchid-deep">can’t wait to meet you</p>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <a href="/book" class="btn btn-primary">Book Appointment</a>
+      <a href="/services" class="btn btn-ghost">Services & Prices</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,69 @@
+---
+/**
+ * The AHYNAILS typographic wordmark.
+ * size: 'sm' (nav), 'md', 'xl' (hero, fluid)
+ */
+interface Props {
+  size?: 'sm' | 'md' | 'xl';
+  class?: string;
+  as?: 'span' | 'h1' | 'p';
+  signature?: boolean;
+}
+const { size = 'md', class: cls = '', as: Tag = 'span', signature = false } = Astro.props;
+---
+
+<Tag class:list={['wordmark', `wordmark--${size}`, cls]} aria-label="AHYNAILS">
+  <span class="wm-letters" aria-hidden="true">
+    <span class="wm-ahy">AHY</span><span class="wm-nails">NAILS</span>
+    <svg class="wm-star" viewBox="0 0 24 24" aria-hidden="true"
+      ><path d="M12 0 C12.8 8 16 11.2 24 12 C16 12.8 12.8 16 12 24 C11.2 16 8 12.8 0 12 C8 11.2 11.2 8 12 0Z" fill="currentColor"
+      ></path></svg
+    >
+  </span>
+  {signature && <span class="wm-sig script" aria-hidden="true">by Amy Nguyen</span>}
+</Tag>
+
+<style>
+  .wordmark {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-serif);
+    color: var(--color-botanical);
+    line-height: 0.82;
+    white-space: nowrap;
+  }
+  .wm-letters {
+    position: relative;
+    display: inline-block;
+  }
+  .wm-ahy {
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  .wm-nails {
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    margin-left: 0.02em;
+  }
+  .wm-star {
+    position: absolute;
+    width: 0.2em;
+    height: 0.2em;
+    top: -0.02em;
+    right: -0.24em;
+    color: var(--color-orchid);
+  }
+  .wm-sig {
+    position: absolute;
+    right: 0.1em;
+    bottom: -0.32em;
+    font-size: 0.24em;
+    color: var(--color-orchid-deep);
+    transform: rotate(-6deg);
+  }
+  .wordmark--sm { font-size: 1.75rem; }
+  .wordmark--md { font-size: 3.5rem; }
+  .wordmark--xl { font-size: clamp(3.4rem, 21cqi, 13.5rem); }
+  .wordmark--sm .wm-star { width: 0.32em; height: 0.32em; right: -0.36em; }
+</style>

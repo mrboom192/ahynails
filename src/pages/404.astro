@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Botanical from '../components/art/Botanical.astro';
+---
+
+<Layout title="Page not found" noindex>
+  <section class="relative grid min-h-[70vh] place-items-center px-6 py-24 text-center">
+    <div>
+      <Botanical kind="orchid" class="sway mx-auto h-32 w-32" />
+      <p class="eyebrow mt-6">404</p>
+      <h1 class="display mt-4 text-[clamp(3rem,10vw,6rem)]">Oops, a chipped nail.</h1>
+      <p class="mt-4 text-charcoal/80">That page doesn’t exist — let’s get you somewhere pretty.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="/" class="btn btn-primary">Home</a>
+        <a href="/gallery" class="btn btn-ghost">Gallery</a>
+      </div>
+    </div>
+  </section>
+</Layout>

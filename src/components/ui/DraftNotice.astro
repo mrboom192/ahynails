@@ -1,0 +1,25 @@
+---
+/** Visible notice for content awaiting Amy's approval. Renders nothing once approved. */
+interface Props {
+  show: boolean;
+  class?: string;
+}
+const { show, class: cls = '' } = Astro.props;
+---
+
+{
+  show && (
+    <p
+      class:list={[
+        'flex items-start gap-3 rounded-2xl border border-dashed border-orchid-deep/60 bg-blush/50 px-4 py-3 text-sm text-charcoal',
+        cls,
+      ]}
+      role="note"
+    >
+      <span class="placeholder-chip shrink-0">Draft</span>
+      <span>
+        <slot />
+      </span>
+    </p>
+  )
+}

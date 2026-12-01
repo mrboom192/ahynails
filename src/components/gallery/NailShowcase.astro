@@ -1,0 +1,294 @@
+---
+/**
+ * Signature horizontal nail showcase.
+ * - native touch swipe + scroll-snap
+ * - click-and-drag on desktop (mouse only)
+ * - prev / next buttons, progress indicator, keyboard arrows
+ * - gentle auto-drift that pauses on any interaction / offscreen / reduced motion
+ * - click opens the shared lightbox
+ */
+import type { GalleryItem } from '../../data/gallery';
+import NailArt from '../art/NailArt.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  items: GalleryItem[];
+  label?: string;
+  autoplay?: boolean;
+}
+const { items, label = 'Featured nail designs', autoplay = true } = Astro.props;
+
+const shapeClass = {
+  tall: 'w-[14.5rem] sm:w-[18rem] aspect-[2/3]',
+  portrait: 'w-[16.5rem] sm:w-[21rem] aspect-[4/5]',
+  square: 'w-[15.5rem] sm:w-[19.5rem] aspect-square',
+};
+const tilts = ['-1.6deg', '1.2deg', '-0.6deg', '2deg', '-2deg', '0.8deg', '-1deg'];
+const offsets = ['0rem', '2.5rem', '0.75rem', '3.25rem', '1.25rem', '0rem', '2rem'];
+---
+
+<div class="showcase relative" data-showcase data-autoplay={autoplay ? 'true' : 'false'}>
+  <div
+    class="track flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain px-5 pb-16 pt-6 sm:gap-10 sm:px-10 lg:px-16"
+    tabindex="0"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label={label}
+    data-track
+  >
+    <ul class="flex items-start gap-6 sm:gap-10" role="list">
+      {
+        items.map((item, i) => {
+          const shape = item.shape ?? 'portrait';
+          return (
+            <li
+              class="slide shrink-0 snap-center sm:snap-start"
+              style={`--tilt:${tilts[i % tilts.length]}; margin-top:${offsets[i % offsets.length]}`}
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${items.length}: ${item.title}`}
+            >
+              <button
+                type="button"
+                class="slide-card group block text-left"
+                data-lightbox-group="showcase"
+                data-id={item.id}
+                data-title={item.title}
+                data-caption={item.caption}
+                data-book={`/book?inspo=${item.id}`}
+                aria-label={`View ${item.title} larger`}
+              >
+                <figure class="polaroid relative">
+                  {i % 3 === 0 && <span class="tape -top-3 left-6 z-10 rotate-[-4deg]" />}
+                  {i % 3 === 2 && <span class="tape tape-pink -top-3 right-6 z-10 rotate-[5deg]" />}
+                  <div class={`relative overflow-hidden ${shapeClass[shape]}`}>
+                    <div class="slide-img h-full w-full" data-lightbox-art>
+                      <NailArt
+                        image={item.image}
+                        alt={item.alt}
+                        motifs={item.motifs}
+                        tint={item.tint}
+                        sizes="(min-width: 640px) 21rem, 70vw"
+                      />
+                    </div>
+                    <span class="expand-hint absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-ivory/85 text-botanical">
+                      <Icon name="expand" class="h-4 w-4" />
+                    </span>
+                  </div>
+                  <figcaption class="absolute inset-x-3 bottom-2 flex items-baseline justify-between gap-2">
+                    <span class="font-serif text-xl italic leading-none text-botanical">{item.title}</span>
+                    <span class="text-[0.6rem] uppercase tracking-[0.2em] text-olive-ink">
+                      No. {String(i + 1).padStart(2, '0')}
+                    </span>
+                  </figcaption>
+                </figure>
+                <p class="mt-3 max-w-[18rem] px-1 text-[0.8rem] leading-snug text-charcoal/75">{item.caption}</p>
+              </button>
+            </li>
+          );
+        })
+      }
+      <li class="shrink-0 snap-end self-center pr-5 sm:pr-10" aria-hidden="false">
+        <a href="/gallery" class="group grid h-56 w-48 place-content-center gap-3 rounded-[999px] border border-botanical/30 text-center transition-colors hover:bg-blush/60">
+          <span class="font-serif text-2xl italic text-botanical">See the<br />full gallery</span>
+          <Icon name="arrow-right" class="mx-auto h-5 w-5 text-botanical transition-transform group-hover:translate-x-1" />
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="mx-auto flex max-w-7xl items-center gap-5 px-5 sm:px-10 lg:px-16">
+    <div class="h-px flex-1 bg-botanical/15" aria-hidden="true">
+      <div class="progress h-px origin-left scale-x-0 bg-botanical transition-transform duration-200" data-progress></div>
+    </div>
+    <button type="button" class="ctrl" data-toggle aria-pressed="false" hidden>
+      <span class="sr-only" data-toggle-label>Pause motion</span>
+      <svg viewBox="0 0 24 24" class="h-4 w-4 icon-pause" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3" height="14" rx="1"></rect><rect x="14" y="5" width="3" height="14" rx="1"></rect></svg>
+      <svg viewBox="0 0 24 24" class="h-4 w-4 icon-play" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"></path></svg>
+    </button>
+    <button type="button" class="ctrl" data-prev aria-label="Previous designs"><Icon name="arrow-left" /></button>
+    <button type="button" class="ctrl" data-next aria-label="Next designs"><Icon name="arrow-right" /></button>
+  </div>
+</div>
+
+<style>
+  .track {
+    scrollbar-width: none;
+    cursor: grab;
+    scroll-padding-inline: 1.25rem;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .track.is-drifting { scroll-snap-type: none; }
+  .track.is-dragging .slide-card { pointer-events: none; }
+  @media (min-width: 640px) {
+    .track { scroll-padding-inline: 2.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .track { scroll-padding-inline: 4rem; }
+  }
+  .slide-card {
+    transform: rotate(var(--tilt));
+    transition: transform 0.6s var(--ease-petal);
+    -webkit-user-drag: none;
+  }
+  .slide-card:hover,
+  .slide-card:focus-visible {
+    transform: rotate(0deg) translateY(-6px);
+  }
+  .slide-img {
+    transition: transform 1.2s var(--ease-petal);
+  }
+  .slide-card:hover .slide-img { transform: scale(1.04); }
+  .expand-hint {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.35s, transform 0.35s var(--ease-petal);
+  }
+  .slide-card:hover .expand-hint,
+  .slide-card:focus-visible .expand-hint { opacity: 1; transform: none; }
+  .ctrl {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-botanical) 35%, transparent);
+    color: var(--color-botanical);
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .ctrl:hover { background: var(--color-botanical); color: var(--color-ivory); }
+  .ctrl[hidden] { display: none; }
+  .ctrl .icon-play { display: none; }
+  .ctrl[aria-pressed='true'] .icon-play { display: block; }
+  .ctrl[aria-pressed='true'] .icon-pause { display: none; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const progress = root.querySelector<HTMLElement>('[data-progress]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const toggleLabel = root.querySelector<HTMLElement>('[data-toggle-label]')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    const step = () => {
+      const card = track.querySelector<HTMLElement>('.slide');
+      return card ? card.offsetWidth + 40 : track.clientWidth * 0.8;
+    };
+
+    // ── progress ───────────────────────────────
+    const updateProgress = () => {
+      const m = maxScroll();
+      progress.style.transform = `scaleX(${m > 0 ? Math.min(1, track.scrollLeft / m) : 1})`;
+    };
+    track.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // ── buttons + keyboard ────────────────────
+    const go = (dir: number) => {
+      pause(true);
+      track.scrollBy({ left: dir * step(), behavior: reduced.matches ? 'auto' : 'smooth' });
+    };
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(-1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(1));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+
+    // ── mouse drag (touch uses native scrolling) ──
+    let startX = 0;
+    let startScroll = 0;
+    let dragging = false;
+    let moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = track.scrollLeft;
+      pause(true);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) {
+        moved = true;
+        track.classList.add('is-dragging');
+      }
+      if (moved) track.scrollLeft = startScroll - dx;
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      if (moved) {
+        // Swallow the click that follows a drag so the lightbox doesn't open
+        track.querySelectorAll<HTMLElement>('[data-lightbox-group]').forEach((b) => (b.dataset.dragged = 'true'));
+        setTimeout(() => track.querySelectorAll<HTMLElement>('[data-lightbox-group]').forEach((b) => delete b.dataset.dragged), 50);
+        // Let snap settle smoothly from the current position
+        const left = track.scrollLeft;
+        track.classList.remove('is-dragging');
+        track.scrollLeft = left;
+      }
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    // ── gentle auto-drift ─────────────────────
+    let userPaused = false; // explicit pause via button
+    let idleUntil = 0; // temporary pause after interaction
+    let hovering = false;
+    let visible = false;
+    let pos = 0;
+
+    let last = 0;
+
+    const canDrift = () => root.dataset.autoplay === 'true' && !reduced.matches && !userPaused && maxScroll() > 0;
+
+    function pause(temporary: boolean) {
+      if (temporary) idleUntil = performance.now() + 5000;
+      track.classList.remove('is-drifting');
+    }
+
+    function frame(t: number) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(64, t - (last || t));
+      last = t;
+      const active = canDrift() && visible && !hovering && !dragging && t > idleUntil && document.visibilityState === 'visible' && !root.contains(document.activeElement);
+      if (!active) {
+        track.classList.remove('is-drifting');
+        pos = track.scrollLeft;
+        return;
+      }
+      if (!track.classList.contains('is-drifting')) {
+        track.classList.add('is-drifting');
+        pos = track.scrollLeft;
+      }
+      pos += dt * 0.025; // ~25px per second
+      if (pos >= maxScroll() - 1) {
+        idleUntil = t + 2500;
+        track.classList.remove('is-drifting');
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+        pos = 0;
+        return;
+      }
+      track.scrollLeft = pos;
+    }
+
+    if (root.dataset.autoplay === 'true' && !reduced.matches) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        userPaused = !userPaused;
+        toggle.setAttribute('aria-pressed', String(userPaused));
+        toggleLabel.textContent = userPaused ? 'Play motion' : 'Pause motion';
+      });
+      track.addEventListener('pointerenter', () => (hovering = true));
+      track.addEventListener('pointerleave', () => (hovering = false));
+      track.addEventListener('touchstart', () => pause(true), { passive: true });
+      track.addEventListener('wheel', () => pause(true), { passive: true });
+      new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.25 }).observe(track);
+      requestAnimationFrame(frame);
+    }
+  });
+</script>

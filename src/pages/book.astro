@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import BookingFlow from '../components/booking/BookingFlow.astro';
+---
+
+<Layout title="Book Appointment" description="Book a nail appointment with Amy Nguyen at AHYNAILS — choose your service, review policies and pick a time. No account needed.">
+  <PageHeader
+    eyebrow="Book Appointment"
+    title="Let’s book your set"
+    script="pretty little details, made for you"
+    intro="Choose your service and any extras, review the policies, then pick a date and time that suits you."
+  />
+  <div class="px-5 pb-28 sm:px-10 lg:px-16">
+    <BookingFlow />
+  </div>
+</Layout>

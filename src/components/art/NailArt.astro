@@ -1,0 +1,201 @@
+---
+/**
+ * Renders a nail photograph if one is provided, otherwise an illustrated,
+ * clearly-labelled placeholder of a five-nail set. Fills its parent box.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { NailMotif } from '../../data/gallery';
+
+interface Props {
+  image?: ImageMetadata;
+  alt: string;
+  motifs: NailMotif[];
+  tint?: 'blush' | 'pistachio' | 'cream' | 'sage';
+  /** Responsive `sizes` for real photos. */
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  showLabel?: boolean;
+  class?: string;
+}
+
+const {
+  image,
+  alt,
+  motifs,
+  tint = 'cream',
+  sizes = '(min-width: 1024px) 30vw, 80vw',
+  loading = 'lazy',
+  showLabel = true,
+  class: cls = '',
+} = Astro.props;
+
+const uid = `n${Math.random().toString(36).slice(2, 8)}`;
+const bg = { blush: '#f2d9da', pistachio: '#dfe5d3', cream: '#efe3d4', sage: '#cdd6c1' }[tint];
+const disc = { blush: '#e9c3c9', pistachio: '#c6d1b7', cream: '#e5b2c6', sage: '#f2d9da' }[tint];
+
+const NAIL = 'M26 0 C42 0 52 26 52 56 L52 114 Q52 124 42 124 L10 124 Q0 124 0 114 L0 56 C0 26 10 0 26 0Z';
+const layout = [
+  { x: 84, y: 226, r: -14 },
+  { x: 142, y: 198, r: -7 },
+  { x: 200, y: 188, r: 0 },
+  { x: 258, y: 198, r: 7 },
+  { x: 316, y: 226, r: 14 },
+];
+const set = Array.from({ length: 5 }, (_, i) => motifs[i % motifs.length] ?? 'jelly');
+
+const base: Record<NailMotif, string> = {
+  floral: '#f4dcd9',
+  swirl: '#b4c896',
+  gingham: '#e9b6c9',
+  dots: '#ecd2c2',
+  french: '#f3e7df',
+  chrome: `url(#${uid}-chrome)`,
+  jelly: '#e7a7bf',
+  charm: '#f2d6da',
+};
+// Arc spiral made of half-circles with growing radii
+const spiral = 'M26 62 a3 3 0 0 1 6 0 a6 6 0 0 1 -12 0 a9 9 0 0 1 18 0 a12 12 0 0 1 -24 0 a15 15 0 0 1 30 0 a18 18 0 0 1 -36 0 a21 21 0 0 1 42 0 a24 24 0 0 1 -48 0';
+---
+
+<div class:list={['nail-art relative h-full w-full overflow-hidden', cls]}>
+  {
+    image ? (
+      <Picture
+        src={image}
+        alt={alt}
+        widths={[480, 800, 1200, 1600]}
+        sizes={sizes}
+        formats={['avif', 'webp']}
+        loading={loading}
+        class="h-full w-full object-cover"
+        pictureAttributes={{ class: "block h-full w-full" }}
+      />
+    ) : (
+      <>
+        <svg
+          class="h-full w-full"
+          viewBox="0 0 400 500"
+          preserveAspectRatio="xMidYMid slice"
+          role="img"
+          aria-label={alt}
+        >
+          <defs>
+            <linearGradient id={`${uid}-chrome`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fbeef2" />
+              <stop offset="0.35" stop-color="#e9bfd0" />
+              <stop offset="0.55" stop-color="#fffaf5" />
+              <stop offset="0.8" stop-color="#d9b6c8" />
+              <stop offset="1" stop-color="#f4e2e8" />
+            </linearGradient>
+            <radialGradient id={`${uid}-pearl`} cx="35%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#ffffff" />
+              <stop offset="0.6" stop-color="#f4ece2" />
+              <stop offset="1" stop-color="#d8cbbb" />
+            </radialGradient>
+            <clipPath id={`${uid}-clip`}>
+              <path d={NAIL} />
+            </clipPath>
+          </defs>
+
+          <rect width="400" height="500" fill={bg} />
+          <circle cx="292" cy="128" r="88" fill={disc} opacity="0.55" />
+          <path d="M28 470 C80 380 120 360 150 300" fill="none" stroke="#98a78e" stroke-width="1.2" opacity="0.5" />
+          <path
+            transform="translate(70 410) rotate(-60)"
+            d="M0 0 C10 -13 32 -13 44 0 C32 13 10 13 0 0Z"
+            fill="#c6d1b7"
+            opacity="0.6"
+          />
+          <path
+            transform="translate(56 92)"
+            d="M12 0 C12.8 8 16 11.2 24 12 C16 12.8 12.8 16 12 24 C11.2 16 8 12.8 0 12 C8 11.2 11.2 8 12 0Z"
+            fill="#fffdf7"
+          />
+          <path
+            transform="translate(334 392) scale(.6)"
+            d="M12 0 C12.8 8 16 11.2 24 12 C16 12.8 12.8 16 12 24 C11.2 16 8 12.8 0 12 C8 11.2 11.2 8 12 0Z"
+            fill="#a4566f"
+            opacity="0.5"
+          />
+
+          {set.map((m, i) => {
+            const p = layout[i];
+            return (
+              <g transform={`translate(${p.x - 26} ${p.y}) rotate(${p.r} 26 124)`}>
+                <path d={NAIL} transform="translate(4 7)" fill="#302e29" opacity="0.09" />
+                <g clip-path={`url(#${uid}-clip)`}>
+                  <rect x="-4" y="-4" width="60" height="132" fill={base[m]} />
+                  {m === 'floral' && (
+                    <g>
+                      {[0, 72, 144, 216, 288].map((a) => (
+                        <path
+                          transform={`rotate(${a} 26 66)`}
+                          d="M26 65 C17 57 17 44 26 40 C35 44 35 57 26 65Z"
+                          fill="#e5a3bb"
+                          stroke="#c27c95"
+                          stroke-width="0.7"
+                        />
+                      ))}
+                      <circle cx="26" cy="66" r="4" fill="#ece8e1" stroke="#b4aca0" stroke-width="0.6" />
+                      <circle cx="12" cy="100" r="2" fill="#fff" opacity="0.9" />
+                      <circle cx="40" cy="34" r="1.6" fill="#fff" opacity="0.9" />
+                    </g>
+                  )}
+                  {m === 'swirl' && (
+                    <path d={spiral} fill="none" stroke="#3f5236" stroke-width="2.6" stroke-linecap="round" />
+                  )}
+                  {m === 'gingham' && (
+                    <g fill="#fff" opacity="0.38">
+                      {[-2, 14, 30, 46].map((x) => (
+                        <rect x={x} y="-4" width="8" height="132" />
+                      ))}
+                      {[-2, 14, 30, 46, 62, 78, 94, 110, 126].map((y) => (
+                        <rect x="-4" y={y} width="60" height="8" />
+                      ))}
+                    </g>
+                  )}
+                  {m === 'dots' && (
+                    <g>
+                      <path d="M-5 58 Q26 42 57 58 L57 -5 L-5 -5Z" fill="#fffdf7" />
+                      {[
+                        [14, 18], [30, 12], [40, 28], [20, 34], [34, 44], [10, 46], [26, 26],
+                      ].map(([x, y]) => (
+                        <circle cx={x} cy={y} r="2.3" fill="#7d9a5c" />
+                      ))}
+                    </g>
+                  )}
+                  {m === 'french' && <path d="M-5 44 Q26 22 57 44 L57 -5 L-5 -5Z" fill="#e5a3bb" />}
+                  {m === 'chrome' && (
+                    <path d="M8 20 C4 50 6 86 12 112" fill="none" stroke="#fff" stroke-width="7" opacity="0.6" />
+                  )}
+                  {m === 'jelly' && (
+                    <ellipse cx="26" cy="70" rx="18" ry="44" fill="#f6c9d8" opacity="0.6" />
+                  )}
+                  {m === 'charm' && (
+                    <g>
+                      <path d="M26 62 L10 52 L12 72 Z M26 62 L42 52 L40 72 Z" fill="#e5a3bb" stroke="#a4566f" stroke-width="0.8" stroke-linejoin="round" />
+                      <path d="M24 64 L18 84 M28 64 L34 84" stroke="#a4566f" stroke-width="2.2" stroke-linecap="round" />
+                      <circle cx="26" cy="62" r="4" fill="#e5a3bb" stroke="#a4566f" stroke-width="0.8" />
+                      <circle cx="16" cy="102" r="4.2" fill={`url(#${uid}-pearl)`} />
+                      <circle cx="34" cy="106" r="3.4" fill={`url(#${uid}-pearl)`} />
+                      <circle cx="26" cy="30" r="3" fill={`url(#${uid}-pearl)`} />
+                    </g>
+                  )}
+                </g>
+                <path d={NAIL} fill="none" stroke="#302e29" stroke-opacity="0.14" stroke-width="0.8" />
+                <path d="M11 34 C8 54 8 84 11 106" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.55" />
+                <path d="M20 9 C23 7 27 7 30 9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.6" />
+              </g>
+            );
+          })}
+        </svg>
+        {showLabel && (
+          <span class="placeholder-chip absolute bottom-3 left-3 bg-ivory/80 backdrop-blur-sm" aria-hidden="true">
+            Placeholder · photo coming
+          </span>
+        )}
+      </>
+    )
+  }
+</div>

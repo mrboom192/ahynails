@@ -1,0 +1,35 @@
+---
+import { policies } from '../../data/policies';
+import { approvals } from '../../data/site';
+import DraftNotice from '../ui/DraftNotice.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  /** Limit how many cards are shown (homepage). */
+  limit?: number;
+  headingLevel?: 'h2' | 'h3';
+}
+const { limit, headingLevel: H = 'h3' } = Astro.props;
+const list = limit ? policies.slice(0, limit) : policies;
+---
+
+<DraftNotice show={!approvals.policies} class="mb-10">
+  Draft policies — wording must be reviewed and approved by Amy in <code>src/data/policies.ts</code> before launch.
+</DraftNotice>
+
+<ul class="grid grid-cols-[repeat(auto-fill,minmax(13.5rem,1fr))] gap-5">
+  {
+    list.map((p, i) => (
+      <li id={p.id} class="card-outline flex flex-col items-center px-6 pb-8 pt-9 text-center scroll-mt-24" data-reveal style={`--reveal-delay:${(i % 4) * 0.07}s`}>
+        <span class="grid h-14 w-14 place-items-center rounded-full border border-botanical/25 text-botanical">
+          <Icon name={p.icon} class="h-6 w-6" />
+        </span>
+        <H class="mt-5 font-serif text-[1.55rem] leading-tight">{p.title}</H>
+        <span class="my-4 h-px w-8 bg-orchid" aria-hidden="true" />
+        <div class="space-y-2.5 text-[0.85rem] leading-relaxed text-charcoal/80">
+          {p.body.map((b) => <p>{b}</p>)}
+        </div>
+      </li>
+    ))
+  }
+</ul>

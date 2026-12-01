@@ -1,0 +1,210 @@
+---
+/**
+ * Shared, accessible lightbox built on <dialog>.
+ *
+ * Any element with `data-lightbox-group="name"` becomes a trigger. It must
+ * contain an element with `[data-lightbox-art]` (cloned into the dialog) and
+ * can carry `data-title`, `data-caption` and `data-book` (booking link).
+ * Arrow keys move within the same group; Esc closes.
+ */
+---
+
+<dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+  <div class="lb-shell">
+    <figure class="lb-figure">
+      <div class="lb-art" data-lb-art></div>
+      <figcaption class="lb-caption">
+        <div>
+          <p class="eyebrow mb-1" data-lb-count></p>
+          <h2 id="lightbox-title" class="font-serif text-3xl leading-none text-botanical sm:text-4xl" data-lb-title></h2>
+          <p class="mt-2 text-sm text-charcoal/80" data-lb-caption></p>
+        </div>
+        <a href="/book" class="btn btn-primary shrink-0" data-lb-book>Love this set? Book it</a>
+      </figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-close" data-lb-close aria-label="Close">
+      <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+    </button>
+    <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="Previous design">
+      <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg>
+    </button>
+    <button type="button" class="lb-btn lb-next" data-lb-next aria-label="Next design">
+      <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+    </button>
+  </div>
+</dialog>
+
+<style>
+  .lightbox {
+    width: min(100vw, 64rem);
+    max-width: 100vw;
+    max-height: 100dvh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+  }
+  .lightbox::backdrop {
+    background: rgb(70 85 60 / 0.55);
+    backdrop-filter: blur(6px);
+  }
+  .lightbox[open] {
+    animation: lb-in 0.45s var(--ease-petal);
+  }
+  .lightbox[open]::backdrop {
+    animation: lb-fade 0.45s var(--ease-petal);
+  }
+  @keyframes lb-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  }
+  @keyframes lb-fade {
+    from { opacity: 0; }
+  }
+  .lb-shell {
+    position: relative;
+    padding: 0.75rem;
+  }
+  .lb-figure {
+    background: #fffdf7;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 30px 80px -30px rgb(48 46 41 / 0.5);
+  }
+  .lb-art {
+    aspect-ratio: 4 / 5;
+    max-height: 70dvh;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    background: var(--color-blush);
+  }
+  .lb-art :global(.placeholder-chip) { display: none; }
+  .lb-art :global(img),
+  .lb-art :global(svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lb-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0.5rem 0.4rem;
+  }
+  .lb-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 999px;
+    background: var(--color-ivory);
+    color: var(--color-botanical);
+    box-shadow: 0 6px 20px -8px rgb(48 46 41 / 0.4);
+    transition: background-color 0.3s;
+  }
+  .lb-btn:hover { background: var(--color-blush); }
+  .lb-close { top: 0; right: 0; }
+  .lb-prev, .lb-next { top: 40%; }
+  .lb-prev { left: 0; }
+  .lb-next { right: 0; }
+  @media (min-width: 1024px) {
+    .lb-prev { left: -3.5rem; }
+    .lb-next { right: -3.5rem; }
+    .lb-close { top: -0.5rem; right: -3.5rem; }
+  }
+  .lb-btn[hidden] { display: none; }
+</style>
+
+<script>
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement;
+  const art = dlg.querySelector<HTMLElement>('[data-lb-art]')!;
+  const title = dlg.querySelector<HTMLElement>('[data-lb-title]')!;
+  const caption = dlg.querySelector<HTMLElement>('[data-lb-caption]')!;
+  const count = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
+  const book = dlg.querySelector<HTMLAnchorElement>('[data-lb-book]')!;
+  const prev = dlg.querySelector<HTMLButtonElement>('[data-lb-prev]')!;
+  const next = dlg.querySelector<HTMLButtonElement>('[data-lb-next]')!;
+
+  let items: HTMLElement[] = [];
+  let index = 0;
+  let opener: HTMLElement | null = null;
+
+  const visible = (el: HTMLElement) => el.offsetParent !== null || el.getClientRects().length > 0;
+
+  function render() {
+    const el = items[index];
+    const src = el.querySelector('[data-lightbox-art]');
+    art.replaceChildren();
+    if (src) {
+      const clone = src.cloneNode(true) as HTMLElement;
+      // Avoid duplicate SVG ids by namespacing them inside the clone
+      clone.querySelectorAll('[id]').forEach((n) => {
+        const old = n.id;
+        const fresh = `lb-${old}`;
+        n.id = fresh;
+        clone.querySelectorAll('*').forEach((c) => {
+          for (const attr of ['fill', 'clip-path', 'stroke']) {
+            const v = c.getAttribute(attr);
+            if (v?.includes(`#${old})`)) c.setAttribute(attr, v.replace(`#${old})`, `#${fresh})`));
+          }
+        });
+      });
+      clone.querySelectorAll('img').forEach((img) => {
+        img.loading = 'eager';
+        img.sizes = '(min-width: 1024px) 60rem, 100vw';
+      });
+      art.append(clone);
+    }
+    title.textContent = el.dataset.title ?? '';
+    caption.textContent = el.dataset.caption ?? '';
+    count.textContent = items.length > 1 ? `${index + 1} / ${items.length}` : '';
+    book.href = el.dataset.book ?? '/book';
+    prev.hidden = next.hidden = items.length < 2;
+  }
+
+  function open(el: HTMLElement) {
+    const group = el.dataset.lightboxGroup;
+    items = [...document.querySelectorAll<HTMLElement>(`[data-lightbox-group="${group}"]`)].filter(visible);
+    // Deduplicate cloned marquee items by id
+    const seen = new Set<string>();
+    items = items.filter((i) => {
+      const k = i.dataset.id ?? '';
+      if (!k || seen.has(k)) return !k;
+      seen.add(k);
+      return true;
+    });
+    index = Math.max(0, items.findIndex((i) => i.dataset.id === el.dataset.id));
+    opener = el;
+    render();
+    dlg.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  }
+  const step = (d: number) => {
+    index = (index + d + items.length) % items.length;
+    render();
+  };
+
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-lightbox-group]');
+    if (!t || t.dataset.dragged === 'true') return;
+    e.preventDefault();
+    open(t);
+  });
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  dlg.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    opener?.focus();
+  });
+</script>

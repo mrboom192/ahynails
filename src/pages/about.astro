@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import About from '../components/sections/About.astro';
+import NailShowcase from '../components/gallery/NailShowcase.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { featuredGallery } from '../data/gallery';
+---
+
+<Layout title="About Amy" description="Meet Amy Nguyen, the nail artist behind AHYNAILS — custom, botanical-inspired nail art in a calm one-on-one studio.">
+  <About variant="full" headingLevel="h1" />
+  <section class="border-y border-botanical/10 bg-blush/35 py-20" aria-labelledby="favs">
+    <div class="px-5 sm:px-10 lg:px-16">
+      <p class="eyebrow">From the studio</p>
+      <h2 id="favs" class="display mt-3 text-[clamp(2.4rem,6vw,4rem)]">A few of Amy’s favourites</h2>
+    </div>
+    <NailShowcase items={featuredGallery.slice(0, 5)} label="Amy's favourite sets" autoplay={false} />
+  </section>
+  <FinalCta />
+</Layout>

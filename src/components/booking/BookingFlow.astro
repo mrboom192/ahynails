@@ -1,0 +1,365 @@
+---
+/**
+ * Booking experience (provider-agnostic front end).
+ *
+ * Steps 1–3 (service, extras, policies) run in the browser and build a
+ * summary. Step 4 hands off to whatever `SchedulingProvider` is configured
+ * in `src/data/booking.ts` — an embedded Acuity scheduler, a Square link, or
+ * (later) the custom D1/Stripe flow.
+ */
+import { serviceCategories, allServices, formatPrice, formatDuration } from '../../data/services';
+import { gallery } from '../../data/gallery';
+import { policies } from '../../data/policies';
+import { bookingConfig } from '../../data/booking';
+import { approvals, site } from '../../data/site';
+import { getSchedulingProvider } from '../../lib/scheduling';
+import DraftNotice from '../ui/DraftNotice.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import Icon from '../ui/Icon.astro';
+import Botanical from '../art/Botanical.astro';
+
+const provider = getSchedulingProvider();
+const mainCategories = serviceCategories
+  .map((c) => ({ ...c, services: c.services.filter((s) => !s.addOn) }))
+  .filter((c) => c.services.length);
+const addOns = allServices.filter((s) => s.addOn);
+
+// Serialisable data for the client script
+const data = {
+  services: allServices.map((s) => ({
+    id: s.id,
+    name: s.name,
+    price: s.price,
+    priceFrom: !!s.priceFrom,
+    duration: s.duration,
+    externalId: provider.externalIdFor(s) ?? null,
+  })),
+  inspo: gallery.map((g) => ({ id: g.id, title: g.title })),
+  provider: {
+    id: provider.id,
+    configured: provider.isConfigured,
+    presentation: provider.presentation,
+    baseUrl: provider.baseUrl,
+    serviceParam: provider.serviceParam,
+  },
+  deposit: bookingConfig.deposit,
+};
+const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
+---
+
+<div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_22rem] lg:gap-14" data-booking>
+  <script type="application/json" data-booking-data set:html={JSON.stringify(data)} />
+
+  <form class="space-y-14" novalidate data-booking-form aria-describedby="booking-help">
+    <p id="booking-help" class="sr-only">Choose a service, optional extras, accept the policies, then pick a date and time.</p>
+
+    <ol class="flex flex-wrap gap-x-6 gap-y-2 text-[0.68rem] uppercase tracking-[0.2em] text-olive-ink" aria-label="Booking steps">
+      {steps.map((s, i) => (
+        <li class="flex items-center gap-2"><span class="grid h-6 w-6 place-items-center rounded-full border border-botanical/30 font-serif text-sm normal-case tracking-normal">{i + 1}</span>{s}</li>
+      ))}
+    </ol>
+
+    <div class="hidden items-center gap-4 rounded-2xl border border-botanical/20 bg-blush/40 p-4" data-inspo-banner>
+      <Botanical kind="blossom" class="h-10 w-10 shrink-0" />
+      <p class="text-sm">Inspired by <strong class="font-serif text-lg italic text-botanical" data-inspo-name></strong>. Mention it in your booking notes so Amy can plan your design.</p>
+    </div>
+
+    <DraftNotice show={!approvals.services}>Sample services and prices — not yet confirmed by Amy.</DraftNotice>
+
+    <!-- Step 1 -->
+    <fieldset class="step" data-step="1">
+      <legend class="step-legend"><span class="step-no">01</span> Choose your service</legend>
+      <p class="step-error hidden" role="alert" data-error-for="service">Please choose a service to continue.</p>
+      <div class="mt-6 space-y-8">
+        {mainCategories.map((cat) => (
+          <div>
+            <p class="eyebrow mb-3">{cat.name}</p>
+            <div class="grid gap-3 sm:grid-cols-2">
+              {cat.services.map((s) => (
+                <label class="option">
+                  <input type="radio" name="service" value={s.id} class="sr-only" required />
+                  <span class="option-body">
+                    <span class="flex items-start justify-between gap-3">
+                      <span class="font-serif text-xl leading-tight text-botanical">{s.name}</span>
+                      <span class="shrink-0 font-serif text-xl text-orchid-deep">{formatPrice(s)}</span>
+                    </span>
+                    {formatDuration(s.duration) && <span class="mt-1 block text-xs text-olive-ink">approx. {formatDuration(s.duration)}</span>}
+                    <span class="mt-2 block text-[0.8rem] leading-snug text-charcoal/75">{s.description}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+
+    <!-- Step 2 -->
+    <fieldset class="step" data-step="2">
+      <legend class="step-legend"><span class="step-no">02</span> Add a little extra <span class="text-base italic text-charcoal/60">(optional)</span></legend>
+      <p class="mt-2 text-sm text-charcoal/75">Planning art or need a removal? Add it here so the right amount of time is reserved{provider.mode === 'external' ? ' — and select the same add-ons in the scheduler' : ''}.</p>
+      <div class="mt-6 grid gap-3 sm:grid-cols-2">
+        {addOns.map((s) => (
+          <label class="option option-check">
+            <input type="checkbox" name="addons" value={s.id} class="sr-only" />
+            <span class="option-body flex items-center justify-between gap-3">
+              <span>
+                <span class="block font-serif text-lg leading-tight text-botanical">{s.name}</span>
+                {formatDuration(s.duration) && <span class="text-xs text-olive-ink">+{formatDuration(s.duration)}</span>}
+              </span>
+              <span class="shrink-0 text-sm font-medium text-orchid-deep">+{formatPrice(s)}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <!-- Step 3 -->
+    <fieldset class="step" data-step="3">
+      <legend class="step-legend"><span class="step-no">03</span> Review the policies</legend>
+      <DraftNotice show={!approvals.policies} class="mt-4">Draft policy wording — pending Amy’s approval.</DraftNotice>
+      <ul class="mt-6 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
+        {policies.slice(0, 6).map((p) => (
+          <li class="flex gap-3"><Icon name={p.icon} class="mt-0.5 h-4 w-4 shrink-0 text-olive" /><span><strong class="font-medium text-botanical">{p.title}.</strong> {p.body[0]}</span></li>
+        ))}
+      </ul>
+      <label class="mt-8 flex cursor-pointer items-start gap-3 rounded-2xl border border-botanical/25 p-4 has-[:checked]:border-botanical has-[:checked]:bg-pistachio/30">
+        <input type="checkbox" name="policies" required class="mt-0.5 h-5 w-5 shrink-0 accent-[#46553c]" aria-describedby="policy-error" />
+        <span class="text-sm">I’ve read and agree to the <a href="/policies" target="_blank" class="link-underline font-medium text-botanical">booking policies</a>, including the deposit and cancellation terms.</span>
+      </label>
+      <p id="policy-error" class="step-error hidden" role="alert" data-error-for="policies">Please accept the booking policies to continue.</p>
+    </fieldset>
+
+    <!-- Step 4 -->
+    <fieldset class="step" data-step="4">
+      <legend class="step-legend"><span class="step-no">04</span> Pick your date & time</legend>
+      {provider.isConfigured ? (
+        <>
+          <p class="mt-2 text-sm text-charcoal/75">You’ll choose a time and pay your deposit securely through {provider.label}. No account needed.</p>
+          <button type="submit" class="btn btn-primary mt-6">
+            {provider.presentation === 'link' ? 'Continue to scheduling' : 'See available times'}
+            <Icon name={provider.presentation === 'link' ? 'arrow-up-right' : 'arrow-right'} class="h-4 w-4" />
+          </button>
+          {provider.presentation === 'link' && <p class="mt-3 text-xs text-charcoal/60">Opens {provider.label} in a new tab.</p>}
+          <div class="mt-8 hidden overflow-hidden rounded-3xl border border-botanical/20 bg-white" data-scheduler>
+            <iframe title={`Book with ${site.name} — ${provider.label}`} class="h-[min(1100px,90dvh)] w-full" loading="lazy" data-scheduler-frame></iframe>
+          </div>
+        </>
+      ) : (
+        <div class="relative mt-6 overflow-hidden rounded-3xl border border-dashed border-orchid-deep/50 bg-blush/40 p-7 sm:p-9">
+          <Botanical kind="orchid" class="absolute -right-6 -top-6 h-28 w-28 opacity-70" />
+          <p class="placeholder-chip">Scheduling not connected</p>
+          <h3 class="mt-4 max-w-md font-serif text-3xl leading-tight">Online booking is opening soon</h3>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-charcoal/80">
+            In the meantime, send Amy a message with your chosen service (summarised on this page) and your inspiration photos.
+          </p>
+          <SocialLinks class="mt-6 flex items-center gap-5 text-botanical" iconClass="h-7 w-7" />
+          <a href="/contact" class="btn btn-ghost mt-6">Contact Amy</a>
+        </div>
+      )}
+    </fieldset>
+  </form>
+
+  <!-- Summary -->
+  <aside class="lg:sticky lg:top-8 lg:self-start" aria-labelledby="summary-title">
+    <div class="card-outline relative overflow-hidden p-7">
+      <Botanical kind="sprig" class="pointer-events-none absolute -right-8 -top-6 h-32 w-24 opacity-50" />
+      <p class="eyebrow">Your appointment</p>
+      <h2 id="summary-title" class="mt-2 font-serif text-3xl">Booking summary</h2>
+      <div aria-live="polite">
+        <p class="mt-6 font-serif text-xl italic text-charcoal/60" data-summary-empty>Choose a service to begin.</p>
+        <dl class="mt-6 hidden space-y-3 text-sm" data-summary>
+          <div><dt class="eyebrow text-[0.6rem]!">Service</dt><dd class="mt-1 font-serif text-xl leading-tight text-botanical" data-sum-service></dd></div>
+          <div class="hidden" data-sum-addons-row><dt class="eyebrow text-[0.6rem]!">Extras</dt><dd class="mt-1" data-sum-addons></dd></div>
+          <div class="hidden" data-sum-inspo-row><dt class="eyebrow text-[0.6rem]!">Inspiration</dt><dd class="mt-1 italic" data-sum-inspo></dd></div>
+          <div class="flex justify-between border-t border-botanical/15 pt-3"><dt>Estimated time</dt><dd data-sum-duration></dd></div>
+          <div class="flex justify-between"><dt>Starting price</dt><dd class="font-medium" data-sum-price></dd></div>
+          <div class="hidden justify-between" data-sum-deposit-row><dt>Deposit due today</dt><dd class="font-medium text-orchid-deep" data-sum-deposit></dd></div>
+          <div class="hidden justify-between" data-sum-balance-row><dt>Remaining balance</dt><dd data-sum-balance></dd></div>
+        </dl>
+      </div>
+      <p class="mt-6 border-t border-botanical/15 pt-4 text-xs leading-relaxed text-charcoal/65">
+        Estimates only — your final price depends on length and the detail of your art, and is confirmed at your appointment.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Mobile mini summary -->
+  <a href="#summary-title" class="fixed inset-x-3 bottom-3 z-30 hidden items-center justify-between gap-3 rounded-full bg-botanical px-5 py-3 text-ivory shadow-[0_14px_30px_-12px_rgb(48_46_41/.5)] lg:hidden" data-mini>
+    <span class="min-w-0">
+      <span class="block truncate font-serif text-lg leading-tight" data-mini-name></span>
+      <span class="block text-[0.7rem] uppercase tracking-[0.16em] text-ivory/75" data-mini-meta></span>
+    </span>
+    <span class="shrink-0 text-[0.7rem] uppercase tracking-[0.18em]">Summary ↓</span>
+  </a>
+</div>
+
+<style>
+  .step-legend {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    line-height: 1.05;
+    color: var(--color-botanical);
+  }
+  .step-no {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--color-orchid-deep);
+  }
+  .step-error {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: #9c2f4f;
+  }
+  .option {
+    display: block;
+    cursor: pointer;
+  }
+  .option-body {
+    display: block;
+    height: 100%;
+    padding: 1.1rem 1.25rem;
+    border-radius: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-botanical) 22%, transparent);
+    background: color-mix(in srgb, var(--color-ivory) 70%, white);
+    transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+  }
+  .option:hover .option-body { border-color: var(--color-sage); }
+  .option input:checked + .option-body {
+    border-color: var(--color-botanical);
+    background: color-mix(in srgb, var(--color-pistachio) 35%, white);
+    box-shadow: inset 0 0 0 1px var(--color-botanical);
+  }
+  .option input:focus-visible + .option-body {
+    outline: 2px solid var(--color-orchid-deep);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  type Svc = { id: string; name: string; price: number | null; priceFrom: boolean; duration: number | null; externalId: string | null };
+  type Data = {
+    services: Svc[];
+    inspo: { id: string; title: string }[];
+    provider: { id: string; configured: boolean; presentation: 'embed' | 'link' | 'none'; baseUrl: string | null; serviceParam: string | null };
+    deposit: null | { type: 'flat' | 'percent'; amount: number };
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-booking]');
+  if (root) {
+    const data: Data = JSON.parse(root.querySelector('[data-booking-data]')!.textContent!);
+    const form = root.querySelector<HTMLFormElement>('[data-booking-form]')!;
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const byId = new Map(data.services.map((s) => [s.id, s]));
+    const money = (n: number) => `$${n % 1 ? n.toFixed(2) : n}`;
+    const fmtDur = (min: number) => {
+      const h = Math.floor(min / 60), m = min % 60;
+      return h ? (m ? `${h} hr ${m} min` : `${h} hr`) : `${m} min`;
+    };
+
+    // Preselect from query string (?service=… / ?inspo=…)
+    const params = new URLSearchParams(location.search);
+    const pre = params.get('service');
+    if (pre) {
+      const input = form.querySelector<HTMLInputElement>(`input[value="${CSS.escape(pre)}"]`);
+      if (input) input.checked = true;
+    }
+    const inspo = data.inspo.find((i) => i.id === params.get('inspo'));
+    if (inspo) {
+      $('[data-inspo-banner]').classList.replace('hidden', 'flex');
+      $('[data-inspo-name]').textContent = inspo.title;
+    }
+
+    function selected() {
+      const svcId = (form.elements.namedItem('service') as RadioNodeList).value;
+      const svc = byId.get(svcId);
+      const extras = [...form.querySelectorAll<HTMLInputElement>('input[name="addons"]:checked')].map((i) => byId.get(i.value)!).filter(Boolean);
+      return { svc, extras };
+    }
+
+    function render() {
+      const { svc, extras } = selected();
+      $('[data-summary-empty]').classList.toggle('hidden', !!svc);
+      $('[data-summary]').classList.toggle('hidden', !svc);
+      const mini = $('[data-mini]');
+      mini.classList.toggle('hidden', !svc);
+      mini.classList.toggle('flex', !!svc);
+      if (!svc) return;
+      const all = [svc, ...extras];
+      const dur = all.reduce((t, s) => t + (s.duration ?? 0), 0);
+      const priced = all.every((s) => s.price != null);
+      const total = all.reduce((t, s) => t + (s.price ?? 0), 0);
+      const from = all.some((s) => s.priceFrom);
+
+      $('[data-sum-service]').textContent = svc.name;
+      $('[data-sum-addons-row]').classList.toggle('hidden', !extras.length);
+      $('[data-sum-addons]').textContent = extras.map((e) => e.name).join(', ');
+      $('[data-sum-inspo-row]').classList.toggle('hidden', !inspo);
+      $('[data-sum-inspo]').textContent = inspo?.title ?? '';
+      $('[data-sum-duration]').textContent = dur ? `≈ ${fmtDur(dur)}` : '—';
+      $('[data-sum-price]').textContent = priced ? `${money(total)}${from ? '+' : ''}` : 'On request';
+
+      $('[data-mini-name]').textContent = svc.name + (extras.length ? ` + ${extras.length} extra${extras.length > 1 ? 's' : ''}` : '');
+      $('[data-mini-meta]').textContent = [priced ? `${money(total)}${from ? '+' : ''}` : null, dur ? `≈ ${fmtDur(dur)}` : null].filter(Boolean).join(' · ');
+
+      const d = data.deposit;
+      const deposit = d && priced ? (d.type === 'flat' ? Math.min(d.amount, total) : Math.round((total * d.amount) / 100)) : null;
+      $('[data-sum-deposit-row]').classList.toggle('hidden', deposit == null);
+      $('[data-sum-deposit-row]').classList.toggle('flex', deposit != null);
+      $('[data-sum-balance-row]').classList.toggle('hidden', deposit == null);
+      $('[data-sum-balance-row]').classList.toggle('flex', deposit != null);
+      if (deposit != null) {
+        $('[data-sum-deposit]').textContent = money(deposit);
+        $('[data-sum-balance]').textContent = `${money(total - deposit)}${from ? '+' : ''}`;
+      }
+      form.querySelector('[data-error-for="service"]')?.classList.add('hidden');
+    }
+
+    function schedulerUrl(svc: Svc) {
+      const p = data.provider;
+      if (!p.baseUrl) return null;
+      if (p.id === 'square') return svc.externalId ? `${p.baseUrl.replace(/\/$/, '')}/services/${svc.externalId}` : p.baseUrl;
+      const u = new URL(p.baseUrl);
+      if (p.serviceParam && svc.externalId) u.searchParams.set(p.serviceParam, svc.externalId);
+      return u.toString();
+    }
+
+    form.addEventListener('change', (e) => {
+      render();
+      if ((e.target as HTMLInputElement).name === 'policies') form.querySelector('[data-error-for="policies"]')?.classList.add('hidden');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { svc } = selected();
+      const policiesOk = (form.elements.namedItem('policies') as HTMLInputElement).checked;
+      form.querySelector('[data-error-for="service"]')!.classList.toggle('hidden', !!svc);
+      form.querySelector('[data-error-for="policies"]')!.classList.toggle('hidden', policiesOk);
+      if (!svc) {
+        form.querySelector<HTMLInputElement>('input[name="service"]')?.focus();
+        return;
+      }
+      if (!policiesOk) {
+        form.querySelector<HTMLInputElement>('input[name="policies"]')?.focus();
+        return;
+      }
+      const url = schedulerUrl(svc);
+      if (!url) return;
+      if (data.provider.presentation === 'link') {
+        window.open(url, '_blank', 'noopener');
+        return;
+      }
+      const wrap = $('[data-scheduler]');
+      const frame = $<HTMLIFrameElement>('[data-scheduler-frame]');
+      if (frame.src !== url) frame.src = url;
+      wrap.classList.remove('hidden');
+      wrap.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    render();
+  }
+</script>

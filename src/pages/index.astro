@@ -1,11 +1,69 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Hero from '../components/sections/Hero.astro';
+import NailShowcase from '../components/gallery/NailShowcase.astro';
+import About from '../components/sections/About.astro';
+import ServicesMenu from '../components/sections/ServicesMenu.astro';
+import PolicyGrid from '../components/sections/PolicyGrid.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import FaqList from '../components/sections/FaqList.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Botanical from '../components/art/Botanical.astro';
+import Icon from '../components/ui/Icon.astro';
+import { featuredGallery } from '../data/gallery';
 ---
 
 <Layout>
-	<Welcome />
+  <Hero />
+
+  <!-- Signature horizontal showcase -->
+  <section id="showcase" class="relative scroll-mt-16 border-y border-botanical/10 bg-blush/35 py-20 lg:py-28" aria-labelledby="showcase-title">
+    <Botanical kind="orchid" class="parallax-slow pointer-events-none absolute right-6 top-8 h-28 w-28 opacity-70 lg:right-24" />
+    <div class="mx-auto mb-6 flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 sm:px-10 lg:px-16">
+      <SectionHeading eyebrow="The nail edit" title="Recent sets" script="swipe through the garden" id="showcase-title" />
+      <p class="max-w-xs text-sm leading-relaxed text-charcoal/75" data-reveal>
+        Every set is custom. Tap a design to see it up close — then book something just like it, or entirely your own.
+      </p>
+    </div>
+    <NailShowcase items={featuredGallery} />
+  </section>
+
+  <About />
+
+  <section class="relative px-5 py-24 sm:px-10 lg:px-16 lg:py-28" aria-labelledby="services-title">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading eyebrow="Menu" title="Services & prices" script="a little menu of pretty things" id="services-title" />
+        <a href="/services" class="group inline-flex items-center gap-2 text-sm font-medium text-botanical" data-reveal>
+          <span class="link-underline">Full service menu</span>
+          <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
+      <ServicesMenu variant="preview" />
+    </div>
+  </section>
+
+  <section class="relative border-t border-botanical/10 bg-cream/30 px-5 py-24 sm:px-10 lg:px-16 lg:py-28" aria-labelledby="policies-title">
+    <div class="mx-auto max-w-6xl">
+      <SectionHeading eyebrow="Before you book" title="Booking policies" align="center" id="policies-title" class="mb-12 max-w-2xl" />
+      <PolicyGrid limit={4} />
+      <p class="mt-10 text-center">
+        <a href="/policies" class="btn btn-ghost">Read all policies</a>
+      </p>
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <section class="px-5 py-24 sm:px-10 lg:px-16 lg:py-28" aria-labelledby="faq-title">
+    <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <SectionHeading eyebrow="Questions" title="Good to know" script="ask me anything" id="faq-title">
+        <a href="/faq" class="link-underline mt-8 inline-block text-sm font-medium text-botanical">All FAQs</a>
+      </SectionHeading>
+      <div><FaqList limit={4} /></div>
+    </div>
+  </section>
+
+  <FinalCta />
 </Layout>

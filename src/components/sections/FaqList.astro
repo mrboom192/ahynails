@@ -1,0 +1,47 @@
+---
+/** Accessible accordion using native <details>/<summary> (works without JS). */
+import { faq } from '../../data/faq';
+import { approvals } from '../../data/site';
+import DraftNotice from '../ui/DraftNotice.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  limit?: number;
+}
+const { limit } = Astro.props;
+const items = limit ? faq.slice(0, limit) : faq;
+---
+
+<DraftNotice show={!approvals.faq} class="mb-8">Draft answers — to be confirmed by Amy in <code>src/data/faq.ts</code>.</DraftNotice>
+
+<div class="divide-y divide-botanical/20 border-y border-botanical/20">
+  {
+    items.map((item, i) => (
+      <details class="faq group" name="faq" open={i === 0}>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-serif text-[clamp(1.35rem,3vw,1.75rem)] leading-snug text-botanical">
+          <span>{item.q}</span>
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-botanical/30 transition-transform duration-500 group-open:rotate-45">
+            <Icon name="plus" class="h-4 w-4" />
+          </span>
+        </summary>
+        <div class="faq-body">
+          <p class="max-w-2xl pb-7 pr-12 text-[0.95rem] leading-relaxed text-charcoal/80">{item.a}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover span:first-child { color: var(--color-orchid-deep); }
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    .faq::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition: block-size 0.5s var(--ease-petal), content-visibility 0.5s allow-discrete;
+    }
+    .faq[open]::details-content { block-size: auto; }
+  }
+</style>
