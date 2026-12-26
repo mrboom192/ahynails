@@ -1,27 +1,18 @@
 /**
- * Service menu.
- *
- * ⚠️  SAMPLE CONTENT. These categories, prices and durations are proposals
- *     only — they are NOT Amy's confirmed menu. While `approvals.services` is
- *     false the site shows a "sample menu" notice. Edit freely.
+ * AHYNAILS service menu — transcribed from the current Acuity booking page.
  */
 import type { NailMotif } from './gallery';
 
 export interface Service {
   id: string;
   name: string;
-  /** Starting price in whole dollars. `null` = "Price on request". */
+  /** Price in whole dollars. `null` = price is not listed by Acuity. */
   price: number | null;
-  /** Show "+" after the price (i.e. "starting at"). */
   priceFrom?: boolean;
-  /** Estimated duration in minutes. `null` = hidden. */
   duration: number | null;
   description: string;
-  /** Optional illustration / reference look for the card. */
   motif?: NailMotif[];
-  /** IDs of the matching appointment type in an external scheduler. */
   externalIds?: { acuity?: string; square?: string };
-  /** Hide from the booking picker (e.g. add-ons booked inside another service). */
   addOn?: boolean;
 }
 
@@ -34,155 +25,83 @@ export interface ServiceCategory {
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    id: 'gel-x',
-    name: 'Gel-X Extensions',
-    intro: 'Lightweight soft-gel extensions, shaped to your length and style.',
+    id: 'nail-enhancements',
+    name: 'Nail Enhancements',
+    intro: 'Choose the enhancement that best suits your natural nails and the finish you want.',
     services: [
       {
-        id: 'gelx-solid',
-        name: 'Gel-X Full Set · Solid Colour',
-        price: 65,
-        priceFrom: true,
-        duration: 90,
-        description: 'Prep, Gel-X application in your chosen shape and length, and one gel colour.',
+        id: 'gel-x-fullset',
+        name: 'Gel-X | Fullset',
+        price: 60,
+        duration: 60,
+        description: 'Gel-X is a soft gel nail extension system that uses full-cover gel tips for a lightweight, natural, and long lasting nails in the proper care of the wearer. Includes manicure if needed. Can be filled with builder gel.',
         motif: ['jelly', 'jelly', 'jelly', 'jelly', 'jelly'],
       },
       {
-        id: 'gelx-art',
-        name: 'Gel-X Full Set · With Art',
-        price: 85,
-        priceFrom: true,
-        duration: 150,
-        description: 'A full set with custom nail art. Final price depends on the complexity of your design.',
-        motif: ['floral', 'dots', 'floral', 'swirl', 'gingham'],
-      },
-    ],
-  },
-  {
-    id: 'structured-gel',
-    name: 'Structured Gel Manicures',
-    intro: 'Builder gel overlay on your natural nails for strength and a glassy finish.',
-    services: [
-      {
-        id: 'structured-gel',
-        name: 'Structured Gel Manicure',
+        id: 'gel-x-fill',
+        name: 'Gel-X Fill',
         price: 55,
-        priceFrom: true,
-        duration: 75,
-        description: 'Cuticle care, builder-gel structure and a gel colour of your choice.',
-        motif: ['french', 'french', 'french', 'french', 'french'],
-      },
-      {
-        id: 'structured-gel-fill',
-        name: 'Structured Gel Rebalance',
-        price: 50,
-        priceFrom: true,
-        duration: 75,
-        description: 'Rebalance and refresh an existing structured gel manicure (within 3–4 weeks).',
-      },
-    ],
-  },
-  {
-    id: 'natural',
-    name: 'Natural Nail Manicures',
-    intro: 'Clean, healthy-looking nails — simple and polished.',
-    services: [
-      {
-        id: 'gel-manicure',
-        name: 'Gel Manicure',
-        price: 40,
         duration: 60,
-        description: 'Shape, cuticle care and a long-wearing gel colour on natural nails.',
+        description: 'A Gel-X fill is a maintenance service used to cover new natural nail growth at the base of existing Gel-X extensions without soaking off the entire set. Applied with either soft or hard gel.',
       },
       {
-        id: 'classic-manicure',
-        name: 'Classic Manicure',
-        price: 30,
-        duration: 45,
-        description: 'Shape, cuticle care and regular polish.',
+        id: 'builder-gel-overlay-fill',
+        name: 'Builder Gel | Overlay | Fill',
+        price: 55,
+        duration: 60,
+        description: 'Builder gel is a thick, UV/LED-cured nail gel used to add strength, structure, and length to natural nails. Includes manicure if needed. Can be filled.',
+        motif: ['floral', 'floral', 'floral', 'floral', 'floral'],
+      },
+      {
+        id: 'gel-polish-overlay',
+        name: 'Gel Polish | Overlay',
+        price: 35,
+        duration: 60,
+        description: 'Regular gel polish is a flexible, brush-on nail coating that hardens under a UV or LED lamp rather than air-drying. Not as strong as other gel enhancements. Commonly used on natural nails. Includes manicure if needed.',
       },
     ],
   },
   {
-    id: 'art',
-    name: 'Custom Nail Art',
-    intro: 'Hand-painted details priced by complexity. Bring your inspiration!',
+    id: 'removals',
+    name: 'Removals',
+    intro: 'Please choose the removal that matches where your current nail set was done.',
     services: [
-      {
-        id: 'art-simple',
-        name: 'Simple Art',
-        price: 10,
-        priceFrom: true,
-        duration: 15,
-        description: 'Dots, lines, accent nails or a few small details.',
-        addOn: true,
-      },
-      {
-        id: 'art-custom',
-        name: 'Custom Full Design',
-        price: 25,
-        priceFrom: true,
-        duration: 45,
-        description: 'Hand-painted florals, characters, gingham, swirls — a fully custom set.',
-        motif: ['floral', 'swirl', 'gingham', 'floral', 'dots'],
-        addOn: true,
-      },
-      {
-        id: 'french',
-        name: 'French Tips',
-        price: 10,
-        priceFrom: true,
-        duration: 15,
-        description: 'Classic, micro, coloured or V-cut French on any service.',
-        addOn: true,
-      },
-      {
-        id: 'art-3d',
-        name: '3D Nail Art & Charms',
-        price: 5,
-        priceFrom: true,
-        duration: 15,
-        description: 'Sculpted 3D gel flowers, pearls, gems and charms — priced per nail.',
-        motif: ['charm', 'charm', 'charm', 'charm', 'charm'],
-        addOn: true,
-      },
-    ],
-  },
-  {
-    id: 'removal',
-    name: 'Soak-offs & Repairs',
-    intro: 'Gentle removal and quick fixes to keep your nails healthy.',
-    services: [
-      {
-        id: 'soak-off',
-        name: 'Soak-off (AHYNAILS set)',
-        price: 10,
-        duration: 20,
-        description: 'Safe removal of a set Amy applied. Free with a new full set.',
-        addOn: true,
-      },
       {
         id: 'foreign-removal',
-        name: 'Foreign Set Removal',
-        price: 20,
-        duration: 30,
-        description: 'Removal of gel or extensions applied elsewhere.',
-        addOn: true,
+        name: 'Foreign Removal',
+        price: 15,
+        duration: 45,
+        description: 'Any product removal that was not previously done by me. Includes trimming, shaping and buffing of the nail.',
+        addOn: false,
       },
       {
-        id: 'repair',
-        name: 'Nail Repair',
-        price: 5,
-        priceFrom: true,
-        duration: 10,
-        description: 'Per nail. Free within 5 days of your appointment.',
-        addOn: true,
+        id: 'regular-removal',
+        name: 'Regular Removal',
+        price: 10,
+        duration: 30,
+        description: 'Product removal of an enhancement that was done by me exclusively. Includes trimming, shaping and buffing of the nail.',
+        addOn: false,
       },
+    ],
+  },
+  {
+    id: 'nail-art',
+    name: 'Nail Art Add-ons',
+    intro: 'Add the appropriate art tier to your appointment. Tier pricing is not displayed in the supplied booking screenshots.',
+    services: [
+      { id: 'nail-art-tier-1', name: 'Nail Art Tier 1', price: null, duration: 5, description: 'Adds 5 minutes to your appointment.', addOn: true },
+      { id: 'nail-art-tier-2', name: 'Nail Art Tier 2', price: null, duration: 15, description: 'Adds 15 minutes to your appointment.', addOn: true },
+      { id: 'nail-art-tier-3', name: 'Nail Art Tier 3', price: null, duration: 30, description: 'Adds 30 minutes to your appointment.', addOn: true },
+      { id: 'nail-art-tier-4', name: 'Nail Art Tier 4', price: null, duration: 45, description: 'Adds 45 minutes to your appointment.', addOn: true },
+      { id: 'nail-art-tier-5', name: 'Nail Art Tier 5', price: null, duration: 90, description: 'Adds 1 hour 30 minutes to your appointment.', addOn: true },
+      { id: 'nail-art-tier-6', name: 'Nail Art Tier 6', price: null, duration: 150, description: 'Adds 2 hours 30 minutes to your appointment.', addOn: true },
+      { id: 'foreign-removal-addon', name: 'FOREIGN removal', price: 15, duration: 35, description: 'Adds foreign product removal to an appointment.', addOn: true },
+      { id: 'regular-removal-addon', name: 'Regular Removal', price: 10, duration: 30, description: 'Adds removal of a set originally done by AHYNAILS.', addOn: true },
     ],
   },
 ];
 
-/** Nail lengths offered at booking (custom booking only). */
+/** Nail lengths are not offered as a separate selector in the current Acuity menu. */
 export const nailLengths = ['Short', 'Medium', 'Long', 'Extra long'] as const;
 
 export const allServices = serviceCategories.flatMap((c) =>
@@ -194,7 +113,7 @@ export function getService(id: string) {
 }
 
 export function formatPrice(s: Pick<Service, 'price' | 'priceFrom'>) {
-  if (s.price == null) return 'Price on request';
+  if (s.price == null) return 'Price not listed';
   return `$${s.price}${s.priceFrom ? '+' : ''}`;
 }
 
