@@ -68,8 +68,8 @@ export const navigation = [
  */
 export const approvals = {
   bio: false,
-  services: false,
-  policies: false,
+  services: true,
+  policies: true,
   faq: false,
   gallery: false,
 } as const;
