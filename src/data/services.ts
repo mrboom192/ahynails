@@ -12,6 +12,7 @@ export interface Service {
   duration: number | null;
   description: string;
   motif?: NailMotif[];
+  examples?: { src: string; alt: string }[];
   externalIds?: { acuity?: string; square?: string };
   addOn?: boolean;
 }
@@ -89,7 +90,21 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'Nail Art Add-ons',
     intro: 'Nail art tiers are priced by the complexity of the design and the number of details or add-ons across the nails. Tier 1 is for simple designs, such as French tips or ombré. As the tier increases, designs become more detailed and include more nail-art elements. Prices are starting prices where marked with a +; the final price depends on the requested design.',
     services: [
-      { id: 'nail-art-tier-1', name: 'Nail Art Tier 1', price: 5, priceFrom: true, duration: 5, description: 'Simple nail-art designs with minimal detail, such as French tips or a classic ombré. This is the simplest design tier.', addOn: true },
+      {
+        id: 'nail-art-tier-1',
+        name: 'Nail Art Tier 1',
+        price: 5,
+        priceFrom: true,
+        duration: 5,
+        description: 'Includes one of the following simple designs: polka dots, French tips, airbrush (ombré), cat-eye, limited blooming gel, limited charms, limited gems, limited line art, or an accent nail on just one finger.',
+        examples: [
+          { src: '/images/nail-art/tier-1/img_5759.webp', alt: 'Soft pink almond nails with a subtle white ombré finish' },
+          { src: '/images/nail-art/tier-1/img_5897.webp', alt: 'Pink nails with a magenta floral accent and delicate white line art' },
+          { src: '/images/nail-art/tier-1/img_6484.webp', alt: 'Bright blue almond nails with small yellow polka dots' },
+          { src: '/images/nail-art/tier-1/img_6483.webp', alt: 'Another view of bright blue nails with yellow polka dots' },
+        ],
+        addOn: true,
+      },
       { id: 'nail-art-tier-2', name: 'Nail Art Tier 2', price: 10, priceFrom: true, duration: 15, description: 'A step up from Tier 1, with additional design details or nail-art elements.', addOn: true },
       { id: 'nail-art-tier-3', name: 'Nail Art Tier 3', price: 15, priceFrom: true, duration: 30, description: 'More involved designs with added details and multiple nail-art elements.', addOn: true },
       { id: 'nail-art-tier-4', name: 'Nail Art Tier 4', price: 20, priceFrom: true, duration: 45, description: 'Detailed nail art with more layers, accents, or decorative elements across the set.', addOn: true },
