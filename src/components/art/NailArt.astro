@@ -8,7 +8,7 @@ import type { ImageMetadata } from 'astro';
 import type { NailMotif } from '../../data/gallery';
 
 interface Props {
-  image?: ImageMetadata;
+  image?: ImageMetadata | string;
   alt: string;
   motifs: NailMotif[];
   tint?: 'blush' | 'pistachio' | 'cream' | 'sage';
@@ -60,7 +60,9 @@ const spiral = 'M26 62 a3 3 0 0 1 6 0 a6 6 0 0 1 -12 0 a9 9 0 0 1 18 0 a12 12 0 
 
 <div class:list={['nail-art relative h-full w-full overflow-hidden', cls]}>
   {
-    image ? (
+    typeof image === 'string' ? (
+      <img src={image} alt={alt} loading={loading} decoding="async" draggable="false" class="h-full w-full object-contain" />
+    ) : image ? (
       <Picture
         src={image}
         alt={alt}

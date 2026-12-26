@@ -1,17 +1,4 @@
-/**
- * Nail gallery.
- *
- * Until Amy's photographs arrive, each entry renders as an illustrated,
- * clearly-labelled placeholder (see `components/art/NailArt.astro`).
- *
- * To add a real photo:
- *   1. Drop the file in `src/assets/gallery/` (jpg/png/webp, ~2000px long edge).
- *   2. `import lilac from '../assets/gallery/lilac.jpg'`
- *   3. Set `image: lilac` on the entry below. Astro will generate optimised
- *      AVIF/WebP sizes automatically and the placeholder disappears.
- *
- * (Images uploaded at runtime via R2 can later be merged in here — see README.)
- */
+/** AHYNAILS portfolio — cropped photographs supplied by Amy. */
 import type { ImageMetadata } from 'astro';
 
 export type NailMotif =
@@ -45,7 +32,7 @@ export interface GalleryItem {
   alt: string;
   categories: GalleryCategory[];
   /** Real photograph. When omitted, an illustrated placeholder is shown. */
-  image?: ImageMetadata;
+  image?: ImageMetadata | string;
   /** Placeholder illustration settings (one motif per nail, 5 nails). */
   motifs: NailMotif[];
   /** Placeholder background tint. */
@@ -58,111 +45,114 @@ export interface GalleryItem {
 
 export const gallery: GalleryItem[] = [
   {
-    id: 'garden-party',
-    title: 'Garden Party',
-    caption: '3D gel blossoms, pistachio swirls & pink gingham',
-    alt: 'Placeholder illustration of a mixed set: pink 3D flowers, green swirls and pink gingham on almond nails',
-    categories: ['Floral', '3D Charms', 'Custom'],
-    motifs: ['floral', 'dots', 'floral', 'swirl', 'gingham'],
-    tint: 'cream',
-    shape: 'tall',
-    featured: true,
-  },
-  {
-    id: 'pistachio-swirl',
-    title: 'Pistachio Swirl',
-    caption: 'Hand-painted spirals on jelly green',
-    alt: 'Placeholder illustration of green almond nails with dark green hand-painted spirals',
-    categories: ['Custom', 'Jelly'],
-    motifs: ['swirl', 'swirl', 'swirl', 'swirl', 'swirl'],
-    tint: 'blush',
+    id: 'set-7314',
+    title: "Icy Blue Chrome",
+    caption: "Icy blue and silver, raised textures, stars and gems",
+    alt: "Long icy blue and silver nails with raised chrome swirls, tiny stars and crystal accents",
+    categories: ["Chrome","3D Charms","Custom"],
+    image: '/images/gallery/img_7314.webp',
+    motifs: [],
     shape: 'portrait',
     featured: true,
   },
   {
-    id: 'petal-french',
-    title: 'Petal French',
-    caption: 'Soft pink French with a single blossom accent',
-    alt: 'Placeholder illustration of nude almond nails with pink French tips and one floral accent nail',
-    categories: ['French', 'Minimal', 'Floral'],
-    motifs: ['french', 'french', 'floral', 'french', 'french'],
-    tint: 'pistachio',
+    id: 'set-3583',
+    title: "Holiday Mix",
+    caption: "Hand-painted holiday patterns, characters and charms",
+    alt: "Red, green, white and black almond nails with checkered patterns, painted characters and a bow charm",
+    categories: ["Seasonal","Custom","3D Charms"],
+    image: '/images/gallery/img_3583.webp',
+    motifs: [],
+    shape: 'portrait',
+    featured: true,
+  },
+  {
+    id: 'set-9852',
+    title: "Pastel Dream",
+    caption: "Pastel swirls, sculpted blossoms and gems",
+    alt: "Long pastel pink, mint, blue and lime nails with sculpted floral accents, swirls and rhinestones",
+    categories: ["Floral","3D Charms","Custom"],
+    image: '/images/gallery/img_9852.webp',
+    motifs: [],
     shape: 'square',
     featured: true,
   },
   {
-    id: 'rose-gingham',
-    title: 'Rosé Gingham',
-    caption: 'Picnic-blanket checks in petal pink',
-    alt: 'Placeholder illustration of pink almond nails with a soft white gingham pattern',
-    categories: ['Custom', 'Seasonal'],
-    motifs: ['gingham', 'gingham', 'gingham', 'gingham', 'gingham'],
-    tint: 'sage',
-    shape: 'portrait',
-    featured: true,
-  },
-  {
-    id: 'orchid-chrome',
-    title: 'Orchid Chrome',
-    caption: 'Pearlescent pink chrome, glazed-donut finish',
-    alt: 'Placeholder illustration of almond nails with a pearly pink chrome finish',
-    categories: ['Chrome', 'Minimal'],
-    motifs: ['chrome', 'chrome', 'chrome', 'chrome', 'chrome'],
-    tint: 'cream',
-    shape: 'tall',
-    featured: true,
-  },
-  {
-    id: 'ladybug-dots',
-    title: 'Ladybug Meadow',
-    caption: 'Nude base, white tips and tiny green polka dots',
-    alt: 'Placeholder illustration of nude nails with white tips covered in small green polka dots',
-    categories: ['Custom', 'Seasonal'],
-    motifs: ['dots', 'jelly', 'dots', 'jelly', 'dots'],
-    tint: 'blush',
+    id: 'set-6271',
+    title: "Little Green Friends",
+    caption: "Lime green characters, stars and tiny flowers",
+    alt: "Green and periwinkle nails with hand-painted faces, stars and tiny sculpted characters",
+    categories: ["3D Charms","Floral","Custom"],
+    image: '/images/gallery/img_6271.webp',
+    motifs: [],
     shape: 'square',
     featured: true,
   },
   {
-    id: 'pearl-charms',
-    title: 'Pearl & Bow',
-    caption: '3D bows, pearls and gems over sheer blush',
-    alt: 'Placeholder illustration of sheer pink nails decorated with 3D bows and pearls',
-    categories: ['3D Charms'],
-    motifs: ['charm', 'jelly', 'charm', 'jelly', 'charm'],
-    tint: 'pistachio',
+    id: 'set-6782',
+    title: "Silver Spell",
+    caption: "Silver chrome, intricate linework and sculpted metal accents",
+    alt: "Long silver and translucent nails with metallic cross charms, gems and detailed line art",
+    categories: ["Chrome","3D Charms","Custom"],
+    image: '/images/gallery/img_6782.webp',
+    motifs: [],
+    shape: 'square',
+    featured: true,
+  },
+  {
+    id: 'set-5842',
+    title: "Anime in Orange",
+    caption: "Illustrated orange and black characters with statement charms",
+    alt: "Long orange, black and nude stiletto nails with hand-painted anime faces and silver chainsaw-shaped charms",
+    categories: ["Custom","3D Charms"],
+    image: '/images/gallery/img_5842.webp',
+    motifs: [],
+    shape: 'square',
+    featured: true,
+  },
+  {
+    id: 'set-4844',
+    title: "Double Feature",
+    caption: "Sculpted silver and black details meet colorful character art",
+    alt: "Mismatched long nails featuring black and silver sculpted accents and colorful hand-painted cartoon characters",
+    categories: ["Chrome","3D Charms","Custom"],
+    image: '/images/gallery/img_4844.webp',
+    motifs: [],
+    shape: 'square',
+    featured: true,
+  },
+  {
+    id: 'set-3984',
+    title: "Midnight Stories",
+    caption: "Blue, black and white hand-painted details",
+    alt: "Black, blue and white almond nails with painted characters, clock details and spirals",
+    categories: ["Custom"],
+    image: '/images/gallery/img_3984.webp',
+    motifs: [],
     shape: 'portrait',
     featured: true,
   },
   {
-    id: 'strawberry-jelly',
-    title: 'Strawberry Jelly',
-    caption: 'Translucent glassy pink, high-shine',
-    alt: 'Placeholder illustration of translucent jelly pink almond nails',
-    categories: ['Jelly', 'Minimal'],
-    motifs: ['jelly', 'jelly', 'jelly', 'jelly', 'jelly'],
-    tint: 'sage',
-    shape: 'tall',
-  },
-  {
-    id: 'spring-bouquet',
-    title: 'Spring Bouquet',
-    caption: 'Every nail a different flower',
-    alt: 'Placeholder illustration of five nails each painted with a different pink flower',
-    categories: ['Floral', 'Seasonal'],
-    motifs: ['floral', 'floral', 'floral', 'floral', 'floral'],
-    tint: 'cream',
-    shape: 'portrait',
-  },
-  {
-    id: 'matcha-french',
-    title: 'Matcha French',
-    caption: 'Pistachio deep French on a milky base',
-    alt: 'Placeholder illustration of milky nails with deep pistachio green French tips',
-    categories: ['French', 'Minimal'],
-    motifs: ['french', 'french', 'french', 'french', 'french'],
-    tint: 'blush',
+    id: 'set-1701',
+    title: "Golden Hour",
+    caption: "Gold, amber and bronze sculpted textures",
+    alt: "Gold and brown almond nails with raised metallic swirls, amber gems and textured accents",
+    categories: ["Chrome","3D Charms","Custom"],
+    image: '/images/gallery/img_1701.webp',
+    motifs: [],
     shape: 'square',
+    featured: true,
+  },
+  {
+    id: 'set-0105',
+    title: "Pink Filigree",
+    caption: "Hot pink line art over a soft white base",
+    alt: "Long pale white nails with intricate hot pink line art and pearl-like accents",
+    categories: ["Custom"],
+    image: '/images/gallery/img_0105.webp',
+    motifs: [],
+    shape: 'square',
+    featured: true,
   },
 ];
 
