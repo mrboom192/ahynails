@@ -14,6 +14,10 @@ export default defineConfig({
   // Marketing pages are prerendered (static). Opt individual routes into
   // on-demand rendering with `export const prerender = false` (e.g. /api/*).
   output: 'static',
+  // This site does not use Astro sessions. Disabling them prevents the
+  // Cloudflare adapter from injecting a SESSION KV binding that requires
+  // a Cloudflare KV namespace ID during deployment.
+  session: false,
   adapter: cloudflare({
     imageService: 'compile',
   }),
