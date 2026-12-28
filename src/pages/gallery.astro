@@ -3,50 +3,94 @@ import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/layout/PageHeader.astro';
 import FinalCta from '../components/sections/FinalCta.astro';
 import Icon from '../components/ui/Icon.astro';
-import { featuredPhotos } from '../data/showcase';
 
-const instagram = 'https://www.instagram.com/ahynails/';
-// Posts in the order displayed on my public Instagram profile.
-const posts = ["DajVZ7xlf3V","DhV_FaSnzOx","DhLKOdYoBW5","Dg9KTBDH4R3","Dgqzvfinz9J","DgkZDjLH-0v","Dgd5aDwFdkz","Dgd3ddSFdFs","DgSkISilWNZ","DgQJs5mFbFE","DgAupOkFUCS","Df95lIXFeVb"];
+// Cover photos from my public Instagram feed, in profile order.
+const photos = [
+  [
+    "DajVZ7xlf3V",
+    582,
+    "Black and silver detailed chrome nail art"
+  ],
+  [
+    "DhV_FaSnzOx",
+    481,
+    "Colorful red, white and green festive character nail art"
+  ],
+  [
+    "DhLKOdYoBW5",
+    480,
+    "Icy blue and silver textured nails with detailed accents"
+  ],
+  [
+    "Dg9KTBDH4R3",
+    480,
+    "Red and green holiday nails with candy cane stripes and plaid"
+  ],
+  [
+    "Dgqzvfinz9J",
+    480,
+    "Festive hand-painted red, white and green nail designs"
+  ],
+  [
+    "DgkZDjLH-0v",
+    480,
+    "Black, white and red graphic character nail art"
+  ],
+  [
+    "Dgd5aDwFdkz",
+    545,
+    "Silver and white detailed nail designs with sparkling accents"
+  ],
+  [
+    "Dgd3ddSFdFs",
+    583,
+    "Red and green Christmas nails with hand-painted designs"
+  ],
+  [
+    "DgSkISilWNZ",
+    480,
+    "Festive candy cane and holiday-themed nail art"
+  ],
+  [
+    "DgQJs5mFbFE",
+    480,
+    "Black and white patterned nails with delicate accents"
+  ],
+  [
+    "DgAupOkFUCS",
+    480,
+    "Mixed forest green, golden brown and red nail designs"
+  ],
+  [
+    "Df95lIXFeVb",
+    511,
+    "White and dark silver intricate nail art"
+  ]
+];
 ---
 
-<Layout title="Nail Art Designs" description="Browse my nail art and recent Instagram posts.">
-  <PageHeader
-    eyebrow="Nail Art"
-    title="Nail art designs"
-  />
+<Layout title="Nail Art Designs" description="Browse photos of my nail art from Instagram.">
+  <PageHeader eyebrow="Nail Art" title="Nail art designs" />
 
-  <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-10 lg:px-16" aria-label="My Instagram gallery">
-    <div class="mb-8 flex items-center justify-center">
-      <a href={instagram} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-        <Icon name="instagram" class="h-5 w-5" /> @ahynails
-      </a>
-    </div>
-
-    <ul class="instagram-grid" role="list" data-instagram-gallery>
-      {posts.map((id, i) => (
-        <li class="instagram-tile">
-          <blockquote class="instagram-media" data-instgrm-permalink={`${instagram}p/${id}/?utm_source=ig_embed&utm_campaign=loading`} data-instgrm-version="14">
-            <a class="link-underline" href={`${instagram}p/${id}/`} target="_blank" rel="noopener noreferrer">View nail art post {i + 1} on Instagram</a>
-          </blockquote>
+  <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-10 lg:px-16" aria-label="My nail art photo gallery">
+    <ul class="photo-gallery" role="list">
+      {photos.map(([id, width, alt], i) => (
+        <li>
+          <img
+            src={`/images/instagram/${id}.jpg`}
+            width={Number(width)}
+            height="640"
+            alt={String(alt)}
+            loading={i < 3 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
         </li>
       ))}
     </ul>
-
-    <div data-gallery-fallback hidden>
-      <ul class="photo-grid" role="list">
-        {featuredPhotos.map((item) => (
-          <li>
-            <a href={instagram} target="_blank" rel="noopener noreferrer">
-              <img src={item.image} alt={item.alt} loading="lazy" decoding="async" class="w-full object-cover" style={`object-position: ${item.position ?? 'center'}`} />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-
     <div class="mt-10 text-center">
-      <a href={instagram} target="_blank" rel="noopener noreferrer" class="btn btn-primary">See more on Instagram <Icon name="arrow-up-right" class="h-4 w-4" /></a>
+      <a href="https://www.instagram.com/ahynails/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+        <Icon name="instagram" class="h-5 w-5" /> @ahynails
+      </a>
     </div>
   </section>
 
@@ -54,59 +98,29 @@ const posts = ["DajVZ7xlf3V","DhV_FaSnzOx","DhLKOdYoBW5","Dg9KTBDH4R3","Dgqzvfin
 </Layout>
 
 <style>
-  .instagram-grid {
+  .photo-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    align-items: start;
-    gap: 1.25rem;
-    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.45rem, 1.6vw, 1rem);
     padding: 0;
+    list-style: none;
   }
-  .instagram-tile { min-width: 0; display: flex; justify-content: center; }
-  .instagram-media {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 540px !important;
-    margin: 0 !important;
-    border: 1px solid var(--color-petal) !important;
-    border-radius: .75rem !important;
+  .photo-gallery li {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-petal);
+    border-radius: .5rem;
     background: var(--color-ivory);
-    padding: 1rem;
-    font-size: .85rem;
-    text-align: center;
-    color: var(--color-botanical);
   }
-  .photo-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .4rem;
-    list-style: none;
-    padding: 0;
+  .photo-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: center;
   }
-  .photo-grid a { display:block; overflow:hidden; border-radius:.5rem; border:1px solid var(--color-petal); }
-  .photo-grid img { aspect-ratio: 1; display:block; }
-  [hidden] { display: none !important; }
+  @media (min-width: 640px) {
+    .photo-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
 </style>
-
-<script>
-  // The official embed does not require exposing an account token.
-  // If Instagram or a browser privacy feature blocks embeds, retain a useful local portfolio.
-  const gallery = document.querySelector<HTMLElement>('[data-instagram-gallery]');
-  const fallback = document.querySelector<HTMLElement>('[data-gallery-fallback]');
-  if (gallery && fallback) {
-    let timer: ReturnType<typeof setTimeout>;
-    const showFallback = () => {
-      if (!gallery.querySelector('iframe')) {
-        gallery.hidden = true;
-        fallback.hidden = false;
-      }
-    };
-    const script = document.createElement('script');
-    script.src = 'https://www.instagram.com/embed.js';
-    script.async = true;
-    script.onerror = () => { clearTimeout(timer); showFallback(); };
-    script.onload = () => { timer = setTimeout(showFallback, 10000); };
-    document.head.appendChild(script);
-    timer = setTimeout(showFallback, 15000);
-  }
-</script>
