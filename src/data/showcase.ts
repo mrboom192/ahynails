@@ -73,4 +73,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'square',
     position: '50% 65%',
   },
+  {
+    id: 'junky-sets',
+    title: 'Junky Sets',
+    caption: 'Tier 5 Nail Art',
+    image: '/images/showcase/junky-sets.webp',
+    alt: 'Square pink and clear nails decorated with colorful gemstones, iridescent accents and oversized pastel 3D charms.',
+    shape: 'square',
+    position: '50% 65%',
+  },
 ];
