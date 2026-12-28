@@ -55,4 +55,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'portrait',
     position: '15% 50%',
   },
+  {
+    id: 'fnaf-freestyle',
+    title: 'FNAF Freestyle',
+    caption: 'Tier 6 Nail Art | Freestyle',
+    image: '/images/showcase/fnaf-freestyle.webp',
+    alt: 'Pointed nails with contrasting black and metallic sculpted details and colorful hand-painted character art.',
+    shape: 'square',
+    position: '50% 98%',
+  },
 ];
