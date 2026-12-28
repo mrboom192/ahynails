@@ -46,19 +46,8 @@ const { variant = 'teaser', headingLevel = 'h2' } = Astro.props;
       <DraftNotice show={!approvals.bio} class="mb-6">Placeholder bio — replace with Amy’s approved introduction in <code>src/data/about.ts</code>.</DraftNotice>
       <div class="space-y-5 text-[1rem] leading-relaxed text-charcoal/85" data-reveal>
         <p class="font-serif text-2xl leading-snug text-botanical">{about.intro}</p>
-        {(variant === 'full' ? about.paragraphs : about.paragraphs.slice(0, 1)).map((p) => <p>{p}</p>)}
+        {about.paragraphs.map((p) => <p>{p}</p>)}
       </div>
-
-      <ul class="mt-10 grid gap-6 border-y border-botanical/15 py-8 sm:grid-cols-3" data-reveal>
-        {
-          about.values.map((v) => (
-            <li>
-              <p class="font-serif text-2xl italic text-botanical">{v.title}</p>
-              <p class="mt-1 text-sm text-charcoal/75">{v.text}</p>
-            </li>
-          ))
-        }
-      </ul>
 
       <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5" data-reveal>
         <a href="/book" class="btn btn-primary">Book with Amy</a>

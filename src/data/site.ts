@@ -67,7 +67,7 @@ export const navigation = [
  * Amy's real offering. Flip to `true` once Amy signs off.
  */
 export const approvals = {
-  bio: false,
+  bio: true,
   services: true,
   policies: true,
   faq: false,

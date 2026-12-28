@@ -1,20 +1,16 @@
 /**
  * Amy's biography.
- * ⚠️  PLACEHOLDER COPY — replace with Amy's approved bio (`approvals.bio`).
+ * Approved bio supplied by Amy.
  *
  * Portraits are displayed in components/sections/About.astro.
  */
 export const about = {
   heading: '˙⋆✮ Meet your Nail Artist ִ࣪𖤐.ᐟ',
-  intro:
-    'Hi, I’m Amy — the hands (and heart) behind AHYNAILS. I believe a great set of nails is a tiny, wearable piece of art that makes you smile every time you look down.',
+  intro: "Hey!! My name is Amy Nguyen, and I’m a nail artist based in Mooresville, North Carolina! ♡",
   paragraphs: [
-    'My style is inspired by flowers, vintage illustration, fashion editorials and the soft, playful details of Asian beauty culture. Whether you love a clean, glassy French or a full garden of hand-painted blossoms, every set is designed around you.',
-    'I work one-on-one, so your appointment is calm, unhurried and focused on the details — careful prep, healthy nails and art that lasts.',
-  ],
-  values: [
-    { title: 'Creativity', text: 'Custom designs, never copy-and-paste.' },
-    { title: 'Detail', text: 'Careful prep and clean, precise finishing.' },
-    { title: 'Comfort', text: 'A relaxed, private, one-on-one studio.' },
+    "I started doing nails in June of 2025 and have been doing them professionally since January of 2026.",
+    "After dropping out of college, I spent a while feeling lost and unsure of what I wanted to do. I never imagined that doing nails for my friends would eventually turn into a career. I’m so grateful for their support and incredibly proud of how far I’ve come.",
+    "I’ve always been an artistic person, but I never really knew what to do with that side of me until I discovered nail artistry. I especially love doing artistic sets and freestyles that give me the freedom to experiment, have fun, and showcase my creativity.",
+    "I’m vv thankful for everyone who has supported my journey! I hope to see you in my chair soon!! ˚ʚ♡ɞ˚",
   ],
 };
