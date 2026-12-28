@@ -48,4 +48,27 @@ export const tierExamples: Partial<Record<number, ShowcaseItem[]>> = {
       alt: 'Sheer pink almond nails with white French tips and an iridescent chrome finish.',
     },
   ],
+  3: [
+    {
+      id: 'tier-3-floral-french',
+      title: 'Floral French',
+      caption: 'Three design options: French tips + special designs + simple nail art.',
+      image: '/images/tiers/tier-3/floral-french.webp',
+      alt: 'White French tips decorated with cobalt blue patterns and simple yellow floral accents.',
+    },
+    {
+      id: 'tier-3-chrome-isolation',
+      title: 'Chrome accents',
+      caption: 'Three design options: French tips + chrome isolation + special designs.',
+      image: '/images/tiers/tier-3/chrome-isolation.webp',
+      alt: 'Turquoise French tips with gold chrome outlines and matching metallic sun and abstract accent designs.',
+    },
+    {
+      id: 'tier-3-kiwi-bloom',
+      title: 'Kiwi bloom',
+      caption: 'Three design options: French tips + blooming gel + simple nail art.',
+      image: '/images/tiers/tier-3/kiwi-bloom.webp',
+      alt: 'Bright lime green French tips with turquoise blooming gel patterns and hand-painted kiwi slices.',
+    },
+  ],
 };
