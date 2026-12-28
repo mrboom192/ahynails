@@ -47,15 +47,6 @@ export const featuredPhotos: ShowcaseItem[] = [
     position: '50% 68%',
   },
   {
-    id: 'papaya-citrus',
-    title: 'Papaya Citrus',
-    caption: 'Tier 5 Nail Art',
-    image: '/images/showcase/papaya-citrus.webp',
-    alt: 'Square nails with orange citrus slices, papaya, sculpted yellow flowers, leafy green details and gold accents.',
-    shape: 'portrait',
-    position: '15% 50%',
-  },
-  {
     id: 'fnaf-freestyle',
     title: 'FNAF Freestyle',
     caption: 'Tier 6 Nail Art | Freestyle',
