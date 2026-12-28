@@ -2,8 +2,7 @@
  * Amy's biography.
  * ⚠️  PLACEHOLDER COPY — replace with Amy's approved bio (`approvals.bio`).
  *
- * Portrait: add `src/assets/amy.jpg` and import it in
- * `components/sections/About.astro` (see the TODO there).
+ * Portraits are displayed in components/sections/About.astro.
  */
 export const about = {
   heading: 'Meet your nail artist',
