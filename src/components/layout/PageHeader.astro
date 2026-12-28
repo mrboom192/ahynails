@@ -10,9 +10,9 @@ const { eyebrow, title, script, intro } = Astro.props;
 ---
 
 <header class="relative overflow-hidden px-5 pb-14 pt-14 sm:px-10 lg:px-16 lg:pb-20 lg:pt-24">
-  <div class="relative mx-auto max-w-6xl" data-hero-in>
-    <p class="eyebrow flex items-center gap-2">{eyebrow}</p>
-    <h1 class="display mt-5 max-w-4xl text-[clamp(3.2rem,11vw,8rem)]">{title}</h1>
+  <div class="coquette-panel coquette-page-header relative mx-auto max-w-6xl" data-hero-in>
+    <p class="eyebrow flex items-center gap-2"><span class="coquette-heading-mark" aria-hidden="true">♡</span>{eyebrow}</p>
+    <h1 class="display mt-5 max-w-4xl text-[clamp(2.75rem,9vw,7rem)]">{title}</h1>
     {script && <p class="script mt-1 text-[clamp(1.9rem,5vw,3rem)] text-orchid-deep">{script}</p>}
     {intro && <p class="mt-8 max-w-xl text-[1rem] leading-relaxed text-charcoal/80">{intro}</p>}
     <slot />

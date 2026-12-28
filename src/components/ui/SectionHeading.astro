@@ -12,11 +12,11 @@ interface Props {
 const { eyebrow, title, script, align = 'left', as: Tag = 'h2', id, class: cls = '' } = Astro.props;
 ---
 
-<header class:list={['relative', align === 'center' ? 'text-center mx-auto' : '', cls]} data-reveal>
+<header class:list={['coquette-heading relative', align === 'center' ? 'text-center mx-auto' : '', cls]} data-reveal>
   {
     eyebrow && (
       <p class:list={['eyebrow mb-4 flex items-center gap-2', align === 'center' && 'justify-center']}>
-        {eyebrow}
+        <span class="coquette-heading-mark" aria-hidden="true">♡</span>{eyebrow}
       </p>
     )
   }

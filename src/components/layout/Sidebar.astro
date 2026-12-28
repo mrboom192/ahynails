@@ -34,7 +34,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         </ul>
       </nav>
       <div class="mt-auto space-y-6">
-        <div class="rounded-2xl bg-blush/70 p-4"><p class="script text-2xl text-botanical">A little time for you.</p><p class="mt-1 text-xs leading-relaxed text-charcoal/65">Custom nail art, thoughtfully made.</p></div>
+        <div class="card-outline rounded-2xl bg-blush/70 p-4"><p class="script text-2xl text-botanical">A little time for you.</p><p class="mt-1 text-xs leading-relaxed text-charcoal/65">Custom nail art, thoughtfully made.</p></div>
         <a href="/book" class="btn btn-primary w-full">Book Appointment</a>
         <SocialLinks />
       </div>
@@ -54,8 +54,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   :global(html[data-sidebar='collapsed']) .rail{opacity:1;visibility:visible;transform:none}
   :global(html[data-sidebar='collapsed']) .collapse-btn{right:50%;transform:translateX(50%);top:4.75rem}
   .panel{width:var(--sidebar-w)}
-  .nav-link{color:var(--color-botanical)}
-  .nav-link.is-active{font-weight:600;color:var(--color-orchid-deep)}
+  .nav-link{color:var(--color-botanical);padding-inline:.5rem;border-radius:.5rem;}
+  .nav-link.is-active{font-weight:600;color:var(--color-orchid-deep);background:var(--color-blush);box-shadow:inset 2px 0 var(--color-orchid);}
 </style>
 <script>
   const root = document.documentElement;

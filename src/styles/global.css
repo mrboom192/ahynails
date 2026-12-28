@@ -76,3 +76,105 @@
 .sr-only-focusable:not(:focus) { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap; }
 [data-hero-in] { animation:hero-in 1s var(--ease-petal) both; animation-delay:var(--reveal-delay,0s); }
 @keyframes hero-in { from{opacity:0;transform:translateY(14px)} }
+
+/* Coquette details — the original AHYNAILS palette and typography stay intact. */
+.coquette-panel {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--color-orchid) 48%, transparent);
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+  background-color: color-mix(in srgb, var(--color-ivory) 88%, white);
+  box-shadow: inset 0 0 0 4px rgb(255 255 255 / .48),
+              inset 0 0 0 5px color-mix(in srgb, var(--color-petal) 65%, transparent),
+              0 20px 55px -44px rgb(57 75 57 / .38);
+}
+.coquette-panel::before,
+.coquette-panel::after {
+  content: '';
+  position: absolute;
+  width: clamp(5rem, 14vw, 10rem);
+  aspect-ratio: 1;
+  background-image: url('/images/about/coquette-frame.webp');
+  background-repeat: no-repeat;
+  background-size: 320% auto;
+  mix-blend-mode: multiply;
+  opacity: .9;
+  pointer-events: none;
+  z-index: -1;
+}
+.coquette-panel::before {
+  top: 0;
+  left: 0;
+  border-top-left-radius: inherit;
+  background-position: left top;
+  mask-image: radial-gradient(ellipse at left top, black 38%, transparent 78%);
+}
+.coquette-panel::after {
+  right: 0;
+  bottom: 0;
+  border-bottom-right-radius: inherit;
+  background-position: right bottom;
+  mask-image: radial-gradient(ellipse at right bottom, black 38%, transparent 78%);
+}
+.coquette-panel .display { overflow-wrap: anywhere; }
+.coquette-page-header {
+  padding-top: clamp(4.5rem, 7vw, 6rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+.coquette-heading-mark {
+  display: inline-block;
+  color: var(--color-orchid-deep);
+  font-family: Georgia, serif;
+  font-size: 1.15em;
+  line-height: 1;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+.coquette-heading .eyebrow::after,
+.coquette-page-header .eyebrow::after {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--color-petal);
+  flex-shrink: 0;
+}
+.coquette-footer {
+  border-top: 3px double color-mix(in srgb, var(--color-orchid) 52%, transparent);
+}
+.mobile-bar {
+  border-bottom: 3px double color-mix(in srgb, var(--color-orchid) 38%, transparent);
+}
+.sidebar-inner {
+  border-right: 3px double color-mix(in srgb, var(--color-orchid) 35%, transparent);
+}
+@layer components {
+  .card-outline {
+    border-color: color-mix(in srgb, var(--color-orchid) 40%, transparent);
+    box-shadow: inset 0 0 0 3px rgb(255 255 255 / .45),
+                inset 0 0 0 4px color-mix(in srgb, var(--color-petal) 28%, transparent),
+                0 18px 45px -36px rgb(57 75 57 / .3);
+  }
+  .btn-primary {
+    box-shadow: inset 0 0 0 2px var(--color-botanical), inset 0 0 0 3px rgb(255 255 255 / .3), 0 8px 22px -14px rgb(57 75 57 / .65);
+  }
+  .btn-pink {
+    box-shadow: inset 0 0 0 2px var(--color-petal), inset 0 0 0 3px rgb(255 255 255 / .6);
+  }
+  .btn-ghost {
+    border-color: color-mix(in srgb, var(--color-orchid-deep) 44%, transparent);
+  }
+  .polaroid {
+    border-color: color-mix(in srgb, var(--color-orchid) 42%, transparent);
+    border-radius: .65rem;
+    padding: .55rem .55rem 2rem;
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-blush) 65%, white), 0 18px 40px -24px rgb(48 46 41 / .35);
+  }
+  .tape {
+    clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%, 12% 50%);
+  }
+}
+@media (max-width: 639px) {
+  .coquette-panel::before, .coquette-panel::after { width: 5.25rem; }
+  .coquette-panel { padding-inline: 1.25rem; }
+}
