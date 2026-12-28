@@ -116,9 +116,3 @@ export function getSchedulingProvider(id: ProviderId = bookingConfig.provider): 
   return registry[id]();
 }
 
-/** Deposit for a given service price, per `bookingConfig.deposit`. */
-export function depositFor(price: number | null): number | null {
-  const d = bookingConfig.deposit;
-  if (!d || price == null) return null;
-  return d.type === 'flat' ? Math.min(d.amount, price) : Math.round((price * d.amount) / 100);
-}

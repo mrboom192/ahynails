@@ -10,7 +10,7 @@ export interface FaqItem {
 export const faq: FaqItem[] = [
   {
     q: 'How do I book an appointment?',
-    a: 'Choose a service on the Book Appointment page and pick a time that suits you. You’ll receive a confirmation once your deposit is received. No account needed.',
+    a: 'Choose a service on my Book Appointment page and select a time that works for you. No upfront payment is required to book, and you’ll receive a confirmation text once your appointment is booked.\n\nIf you can’t find a suitable time, feel free to reach out to me directly. Appointments scheduled to begin before 10 AM or after 6 PM are subject to availability and a $10 extended-hours appointment fee.',
   },
   {
     q: 'How should I prepare my nails?',
@@ -29,11 +29,7 @@ export const faq: FaqItem[] = [
     a: 'Yes, please! Screenshots from Instagram, TikTok or Pinterest are perfect. I’ll adapt the design to your nail shape and length and add my own creative touch.',
   },
   {
-    q: 'Is a deposit required?',
-    a: 'Yes. A deposit secures your time and goes toward your service total. Details are on the Booking Policies page.',
-  },
-  {
     q: 'What if I need to reschedule?',
-    a: 'Life happens! Please reschedule at least 48 hours before your appointment so your deposit can be carried over.',
+    a: 'Life happens! If you need to reschedule, please reach out to me at least 48 hours before your appointment to avoid a cancellation fee.',
   },
 ];

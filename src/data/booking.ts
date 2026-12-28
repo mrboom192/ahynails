@@ -33,11 +33,5 @@ export const bookingConfig = {
     url: null as string | null,
   },
 
-  /**
-   * Deposit shown in the booking summary. `null` = not shown.
-   * Use `{ type: 'flat', amount: 20 }` or `{ type: 'percent', amount: 25 }`.
-   */
-  deposit: null as null | { type: 'flat' | 'percent'; amount: number },
-
   currency: 'USD',
 } as const;

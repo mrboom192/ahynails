@@ -10,7 +10,6 @@
 import { serviceCategories, allServices, formatPrice, formatDuration } from '../../data/services';
 import { gallery } from '../../data/gallery';
 import { policies } from '../../data/policies';
-import { bookingConfig } from '../../data/booking';
 import { approvals } from '../../data/site';
 import { getSchedulingProvider } from '../../lib/scheduling';
 import DraftNotice from '../ui/DraftNotice.astro';
@@ -41,7 +40,6 @@ const data = {
     baseUrl: provider.baseUrl,
     serviceParam: provider.serviceParam,
   },
-  deposit: bookingConfig.deposit,
 };
 const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
 ---
@@ -123,7 +121,7 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
       </ul>
       <label class="mt-8 flex cursor-pointer items-start gap-3 rounded-2xl border border-botanical/25 p-4 has-[:checked]:border-botanical has-[:checked]:bg-pistachio/30">
         <input type="checkbox" name="policies" required class="mt-0.5 h-5 w-5 shrink-0 accent-[#46553c]" aria-describedby="policy-error" />
-        <span class="text-sm">I’ve read and agree to the <a href="/policies" target="_blank" class="link-underline font-medium text-botanical">booking policies</a>, including the deposit and cancellation terms.</span>
+        <span class="text-sm">I’ve read and agree to the <a href="/policies" target="_blank" class="link-underline font-medium text-botanical">booking policies</a>, including the cancellation terms.</span>
       </label>
       <p id="policy-error" class="step-error hidden" role="alert" data-error-for="policies">Please accept the booking policies to continue.</p>
     </fieldset>
@@ -133,7 +131,7 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
       <legend class="step-legend"><span class="step-no">04</span> Pick your date & time</legend>
       {provider.isConfigured ? (
         <>
-          <p class="mt-2 text-sm text-charcoal/75">You’ll choose a time and pay your deposit securely through {provider.label}. No account needed.</p>
+          <p class="mt-2 text-sm text-charcoal/75">You’ll choose a time through {provider.label}. No upfront payment is required, and you’ll receive a confirmation text once your appointment is booked.</p>
           <button type="submit" class="btn btn-primary mt-6">
             {provider.presentation === 'link' ? 'Continue to scheduling' : 'See available times'}
             <Icon name={provider.presentation === 'link' ? 'arrow-up-right' : 'arrow-right'} class="h-4 w-4" />
@@ -170,8 +168,6 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
           <div class="hidden" data-sum-inspo-row><dt class="eyebrow text-[0.6rem]!">Inspiration</dt><dd class="mt-1 italic" data-sum-inspo></dd></div>
           <div class="flex justify-between border-t border-botanical/15 pt-3"><dt>Estimated time</dt><dd data-sum-duration></dd></div>
           <div class="flex justify-between"><dt>Starting price</dt><dd class="font-medium" data-sum-price></dd></div>
-          <div class="hidden justify-between" data-sum-deposit-row><dt>Deposit due today</dt><dd class="font-medium text-orchid-deep" data-sum-deposit></dd></div>
-          <div class="hidden justify-between" data-sum-balance-row><dt>Remaining balance</dt><dd data-sum-balance></dd></div>
         </dl>
       </div>
       <p class="mt-6 border-t border-botanical/15 pt-4 text-xs leading-relaxed text-charcoal/65">
@@ -242,7 +238,6 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
     services: Svc[];
     inspo: { id: string; title: string }[];
     provider: { id: string; configured: boolean; presentation: 'embed' | 'link' | 'none'; baseUrl: string | null; serviceParam: string | null };
-    deposit: null | { type: 'flat' | 'percent'; amount: number };
   };
 
   const root = document.querySelector<HTMLElement>('[data-booking]');
@@ -302,16 +297,6 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
       $('[data-mini-name]').textContent = svc.name + (extras.length ? ` + ${extras.length} extra${extras.length > 1 ? 's' : ''}` : '');
       $('[data-mini-meta]').textContent = [priced ? `${money(total)}${from ? '+' : ''}` : null, dur ? `≈ ${fmtDur(dur)}` : null].filter(Boolean).join(' · ');
 
-      const d = data.deposit;
-      const deposit = d && priced ? (d.type === 'flat' ? Math.min(d.amount, total) : Math.round((total * d.amount) / 100)) : null;
-      $('[data-sum-deposit-row]').classList.toggle('hidden', deposit == null);
-      $('[data-sum-deposit-row]').classList.toggle('flex', deposit != null);
-      $('[data-sum-balance-row]').classList.toggle('hidden', deposit == null);
-      $('[data-sum-balance-row]').classList.toggle('flex', deposit != null);
-      if (deposit != null) {
-        $('[data-sum-deposit]').textContent = money(deposit);
-        $('[data-sum-balance]').textContent = `${money(total - deposit)}${from ? '+' : ''}`;
-      }
       form.querySelector('[data-error-for="service"]')?.classList.add('hidden');
     }
 

@@ -48,6 +48,7 @@ export const policies: Policy[] = [
     icon: 'card',
     body: [
       'I currently accept: Venmo, Zelle, Cash, and Tap to Pay.',
+      'No upfront payment is required to book an appointment.',
     ],
   },
   {
@@ -74,6 +75,7 @@ export const policies: Policy[] = [
     icon: 'clock',
     body: [
       'Please plan accordingly and avoid scheduling appointments when you are in a rush. I want to make sure I have enough time to give your nails the attention and detail they deserve. Quality work takes time, and I never want to feel rushed while creating your set!',
+      'If you need an appointment before 10 AM or after 6 PM, please reach out to me directly. Extended-hours appointments are subject to availability and an additional $10 appointment fee.',
     ],
   },
   {

@@ -34,7 +34,7 @@ Everything business-specific is centralised in `src/data/`:
 | `src/data/faq.ts` | FAQ accordion |
 | `src/data/about.ts` | Amy's bio + values |
 | `src/data/testimonials.ts` | Real client testimonials. **The section is hidden while this list is empty.** |
-| `src/data/booking.ts` | **Scheduling provider** (Acuity / Square / none / custom), deposit display |
+| `src/data/booking.ts` | **Scheduling provider** (Acuity / Square / none / custom) |
 
 ### Approval switches
 
@@ -75,7 +75,7 @@ The booking page (`/book`) has four steps:
 3. Review and accept the policies.
 4. Pick a date and time.
 
-A live summary shows the estimated duration, starting price, and the deposit and remaining balance when a deposit is configured.
+A live summary shows the estimated duration and starting price. No upfront payment is required to book.
 Links such as `/book?service=gelx-art` or `/book?inspo=garden-party` (used by the "Book this service" and
 "Love this set?" buttons) pre-fill the flow.
 
@@ -94,7 +94,6 @@ To connect Acuity:
 // src/data/booking.ts
 provider: 'acuity',
 acuity: { url: 'https://<amys-subdomain>.as.me/' },
-deposit: { type: 'flat', amount: 20 }, // optional, display only. Acuity collects the actual payment
 ```
 
 To preselect a service, add each appointment type's ID to `externalIds.acuity` in `src/data/services.ts`.
@@ -113,8 +112,7 @@ planned architecture is:
 - **Astro server endpoints** (`src/pages/api/*`, `export const prerender = false`) on the same Worker.
 - **Cloudflare D1** with tables for services, availability rules, blocked dates, clients and appointments.
   Double-booking is prevented atomically: a `UNIQUE`/exclusion check inside a single `INSERT … SELECT … WHERE NOT EXISTS` statement, plus `pending` holds with a `hold_expires_at`.
-- **Stripe Checkout** for deposits. Appointments are confirmed only by a **signature-verified webhook**,
-  and holds that expire unpaid are released.
+- **Appointment confirmation** once a booking is successfully created, without requiring upfront payment.
 - **Resend** for confirmation, reminder and cancellation emails. Cancel and reschedule links use signed, single-use tokens.
 - **R2** for client inspiration uploads and admin gallery uploads.
 - **A protected `/admin` dashboard** behind Cloudflare Access, or an equivalent server-checked session.
