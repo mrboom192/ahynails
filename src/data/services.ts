@@ -83,7 +83,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'nail-art',
-    name: 'Nail Art Add-ons',
+    name: 'Nail Art Tiers & Add-Ons',
     intro: 'Nail art tiers are priced by the complexity of the design and the number of details or add-ons across the nails. Tier 1 is for simple designs, such as French tips or ombré. As the tier increases, designs become more detailed and include more nail-art elements. Prices are starting prices where marked with a +; the final price depends on the requested design.',
     services: [
       {
