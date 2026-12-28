@@ -66,7 +66,7 @@ const { variant = 'preview' } = Astro.props;
             </div>
             <p class="max-w-sm text-sm leading-relaxed text-charcoal/75">{cat.intro}</p>
           </div>
-          <ul class="grid gap-6 min-[1400px]:grid-cols-2">
+          <ul class:list={["grid gap-6 min-[1400px]:grid-cols-2", cat.id === "nail-art" && "rounded-[2rem] border-4 border-double border-orchid-deep/40 bg-blush/20 p-3 sm:p-6"]}>
             {cat.services.map((s, i) => (
               <li class="card-outline flex flex-col overflow-hidden" data-reveal style={`--reveal-delay:${(i % 2) * 0.08}s`}>
                 <div class="flex flex-1 flex-col p-6 sm:p-7">
@@ -94,6 +94,12 @@ const { variant = 'preview' } = Astro.props;
               </li>
             ))}
           </ul>
+          {cat.id === "nail-art" && (
+            <div class="mt-6 rounded-3xl border border-orchid-deep/30 bg-blush/40 p-6 text-center">
+              <p class="font-serif text-2xl text-orchid-deep">♡ A little note ♡</p>
+              <p class="mt-2 text-sm leading-relaxed">Tier 5–6 pricing varies with complexity, detailing and time. Please <a class="underline" href="https://www.instagram.com/ahynails/">DM me</a> with your inspiration pictures for a personalized quote or help choosing your tier!</p>
+            </div>
+          )}
         </section>
       ))}
     </div>
