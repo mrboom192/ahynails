@@ -14,11 +14,11 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'How should I prepare my nails?',
-    a: 'Arrive with clean, bare nails. If you’re wearing gel or extensions from elsewhere, add a foreign removal to your booking so there’s enough time.',
+    a: 'I strongly recommend coming to your appointment with clean, bare nails unless your current set was done by me, Terry, or Achaia at Magnifique Nails. If you have another nail artist’s work on, please book a foreign removal or reach out to me before your appointment.\n\nI prefer not to do foreign fills because I don’t know how your previous nail artist prepped your nails or which gel products they used. I do NOT offer acrylic fills under any circumstances due to personal health reasons.\n\nIf I feel your natural nails or nail beds are too damaged for enhancements, I will decline the service. Your nail health will always be more important to me than how your nails look or the design we create.',
   },
   {
     q: 'How long does an appointment take?',
-    a: 'Most appointments take 1–2.5 hours depending on the service and the detail of your art. Estimated durations are listed on each service.',
+    a: 'Appointment times vary depending on the service and complexity of your nail art. Here’s a general guide:\n\n• Solid color or Tier 1: 45 minutes–1 hour 15 minutes\n• Tiers 2–3: approximately 1 hour 30 minutes\n• Tier 4: a little under 2 hours\n• Tiers 5–6: 2 hours 30 minutes–3 hours for the most intricate sets\n\nThese estimates include nail preparation, product application, and nail art. Please plan accordingly so I can give your set the time and attention it deserves.',
   },
   {
     q: 'How is nail art priced?',
