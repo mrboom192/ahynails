@@ -45,8 +45,8 @@ export const site = {
   hours: null as BusinessHours[] | null,
 
   socials: [
-    { label: 'Instagram', url: null, handle: null },
-    { label: 'TikTok', url: null, handle: null },
+    { label: 'Instagram', url: 'https://www.instagram.com/ahynails/', handle: '@ahynails' },
+    { label: 'TikTok', url: 'https://www.tiktok.com/@ahynails', handle: '@ahynails' },
   ] satisfies SocialLink[] as SocialLink[],
 } as const;
 

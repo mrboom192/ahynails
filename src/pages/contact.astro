@@ -6,7 +6,7 @@ import Icon from '../components/ui/Icon.astro';
 import { site } from '../data/site';
 
 const { email, phone, area, address } = site.contact;
-const hasDetails = Boolean(email || phone || area || address);
+const hasDetails = Boolean(email || phone || area || address || site.socials.some((s) => s.url));
 ---
 
 <Layout title="Contact" description="Get in touch with me about nail appointments and designs at Magnifique Nails.">
@@ -21,6 +21,12 @@ const hasDetails = Boolean(email || phone || area || address);
           {email && <li class="flex items-center gap-3"><Icon name="mail" /><a class="link-underline" href={`mailto:${email}`}>{email}</a></li>}
           {phone && <li class="flex items-center gap-3"><Icon name="phone" /><a class="link-underline" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></li>}
           {(address || area) && <li class="flex items-center gap-3"><Icon name="pin" />{address ?? area}</li>}
+          {site.socials.map((s) => s.url && (
+            <li class="flex items-center gap-3">
+              <Icon name={s.label === 'Instagram' ? 'instagram' : 'tiktok'} />
+              <a class="link-underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}: {s.handle ?? s.label}</a>
+            </li>
+          ))}
         </ul>
       ) : (
         <p class="mt-6 text-charcoal/80"><span class="placeholder-chip mr-2">Coming soon</span>Contact details will be published once confirmed.</p>
