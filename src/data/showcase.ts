@@ -28,4 +28,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'square',
     position: '50% 56%',
   },
+  {
+    id: 'summer-sets',
+    title: 'Summer Sets',
+    caption: 'Tier 5 Nail Art',
+    image: '/images/showcase/summer-sets.webp',
+    alt: 'Bright summer nails with tropical fruit designs, pink sculpted flowers, lime green tips and gold accents.',
+    shape: 'square',
+    position: '50% 42%',
+  },
 ];
