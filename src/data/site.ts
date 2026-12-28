@@ -38,7 +38,7 @@ export const site = {
     /** Public city / neighbourhood only — never a home address. */
     area: null as string | null, // e.g. 'Westminster, CA'
     /** Full salon address, only if Amy wants it public. */
-    address: null as string | null,
+    address: '807 Williamson Rd, Suite 105, Mooresville, NC 28117' as string | null,
   },
 
   /** `null` = "Hours shared at booking". */

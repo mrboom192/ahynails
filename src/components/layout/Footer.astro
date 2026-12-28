@@ -5,7 +5,8 @@ import SocialLinks from '../ui/SocialLinks.astro';
 import Icon from '../ui/Icon.astro';
 
 const year = new Date().getFullYear();
-const { email, phone, area } = site.contact;
+const { email, phone, area, address } = site.contact;
+const directionsUrl = address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.salon}, ${address}`)}` : null;
 ---
 
 <footer class="coquette-footer relative overflow-hidden border-t border-botanical/15 bg-cream/40 px-6 pb-10 pt-20 sm:px-10 lg:px-16">
@@ -31,14 +32,22 @@ const { email, phone, area } = site.contact;
         {phone && (
           <li class="flex items-center gap-2.5"><Icon name="phone" class="h-4 w-4" /><a class="link-underline" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></li>
         )}
-        {area && <li class="flex items-center gap-2.5"><Icon name="pin" class="h-4 w-4" />{area}</li>}
+        {address && directionsUrl ? (
+          <li class="flex items-start gap-2.5">
+            <Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0" />
+            <div>
+              <p class="font-medium">I’m located at {site.salon}.</p>
+              <a class="link-underline mt-1 inline-block" href={directionsUrl} target="_blank" rel="noopener noreferrer">{address}</a>
+            </div>
+          </li>
+        ) : area && <li class="flex items-center gap-2.5"><Icon name="pin" class="h-4 w-4" />{area}</li>}
         {site.socials.map((s) => s.url && (
           <li class="flex items-center gap-2.5">
             <Icon name={s.label === 'Instagram' ? 'instagram' : 'tiktok'} class="h-4 w-4" />
             <a class="link-underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}: {s.handle ?? s.label}</a>
           </li>
         ))}
-        {!email && !phone && !area && !site.socials.some((s) => s.url) && (
+        {!email && !phone && !area && !address && !site.socials.some((s) => s.url) && (
           <li class="text-charcoal/70">Contact details coming soon. <a class="link-underline text-botanical" href="/contact">Get in touch</a></li>
         )}
       </ul>

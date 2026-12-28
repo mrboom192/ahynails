@@ -6,6 +6,7 @@ import Icon from '../components/ui/Icon.astro';
 import { site } from '../data/site';
 
 const { email, phone, area, address } = site.contact;
+const directionsUrl = address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.salon}, ${address}`)}` : null;
 const hasDetails = Boolean(email || phone || area || address || site.socials.some((s) => s.url));
 ---
 
@@ -20,7 +21,12 @@ const hasDetails = Boolean(email || phone || area || address || site.socials.som
         <ul class="mt-8 space-y-5">
           {email && <li class="flex items-center gap-3"><Icon name="mail" /><a class="link-underline" href={`mailto:${email}`}>{email}</a></li>}
           {phone && <li class="flex items-center gap-3"><Icon name="phone" /><a class="link-underline" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></li>}
-          {(address || area) && <li class="flex items-center gap-3"><Icon name="pin" />{address ?? area}</li>}
+          {(address || area) && (
+            <li class="flex items-start gap-3">
+              <Icon name="pin" class="mt-0.5 shrink-0" />
+              {address && directionsUrl ? <a class="link-underline" href={directionsUrl} target="_blank" rel="noopener noreferrer">{address}</a> : area}
+            </li>
+          )}
           {site.socials.map((s) => s.url && (
             <li class="flex items-center gap-3">
               <Icon name={s.label === 'Instagram' ? 'instagram' : 'tiktok'} />
