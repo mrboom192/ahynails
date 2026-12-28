@@ -94,4 +94,27 @@ export const tierExamples: Partial<Record<number, ShowcaseItem[]>> = {
       alt: 'Square pink and white ombré nails with black patterned lines, red floral accents and gold gems.',
     },
   ],
+  5: [
+    {
+      id: 'tier-5-tropical-mix',
+      title: 'Tropical mix',
+      caption: 'French tips + polka dots + 3D flowers + sculpted textures + detailed line art + gems.',
+      image: '/images/tiers/tier-5/tropical-mix.webp',
+      alt: 'Colorful stiletto nails with lime green and orange accents, raised pink flowers, patterned French tips, gold gems and pearls.',
+    },
+    {
+      id: 'tier-5-pastel-characters',
+      title: 'Pastel cuties',
+      caption: 'Detailed character art + sculpted 3D charms + polka dots + patterns + playful line work.',
+      image: '/images/tiers/tier-5/pastel-characters.webp',
+      alt: 'Soft pink and lime green almond nails with raised animal characters, a black cat, button details and pastel patterns.',
+    },
+    {
+      id: 'tier-5-dark-fantasy',
+      title: 'Dark fantasy',
+      caption: 'Detailed character art + intricate hand-painted designs + complex line work and swirls.',
+      image: '/images/tiers/tier-5/dark-fantasy.webp',
+      alt: 'Black, white and blue almond nails with detailed painted characters, a clock motif and dramatic swirling designs.',
+    },
+  ],
 };
