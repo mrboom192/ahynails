@@ -25,7 +25,7 @@ export const policies: Policy[] = [
     title: 'Late Arrivals',
     icon: 'clock',
     body: [
-      'There are no late fees, but please communicate with me if you are running behind.',
+      'Please let me know in advance if you’re running behind. Arriving more than 15 minutes late will result in either a $35 cancellation fee or a $10 late fee if you notified me beforehand and I can still accommodate your appointment.',
       'Arriving 15 minutes late on more than 3 occasions may result in being restricted from making future bookings.',
       'Please be mindful of my time and the clients scheduled after you.',
     ],
@@ -39,6 +39,8 @@ export const policies: Policy[] = [
       'Last-minute cancellations and notified no-shows will result in a $35 cancellation fee.',
       'Cancellations made within 24 hours of your appointment will result in a $35 cancellation fee.',
       'Cancellations made at least 48 hours in advance will not be charged a cancellation fee.',
+      'If you are more than 15 minutes late, your appointment will be cancelled and a $35 cancellation fee will apply unless you contact me in advance and I am able to accommodate your delay. In that case, a $10 late fee will apply instead.',
+      'I understand that delays can happen on my end, too. If I’m running behind, I’ll keep you informed and offer an appropriate discount when needed to accommodate the inconvenience.',
       'Please communicate with me as soon as possible if you need to cancel or reschedule.',
     ],
   },
