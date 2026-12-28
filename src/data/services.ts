@@ -8,6 +8,7 @@ export interface Service {
   /** Price in whole dollars. `null` = price is not listed by Acuity. */
   price: number | null;
   priceFrom?: boolean;
+  priceVaries?: boolean;
   duration: number | null;
   description: string;
   externalIds?: { acuity?: string; square?: string };
@@ -91,14 +92,14 @@ export const serviceCategories: ServiceCategory[] = [
         price: 5,
         priceFrom: true,
         duration: 5,
-        description: 'Includes one of the following simple designs: polka dots, French tips, airbrush (ombré), cat-eye, limited blooming gel, limited charms, limited gems, limited line art, or an accent nail on just one finger.',
+        description: "Choose one design option. Limited gems, French tips, ombré, aura, chrome, accent nails, polka dots, limited blooming gel, simple line art, cat eye, or lace.",
         addOn: true,
       },
-      { id: 'nail-art-tier-2', name: 'Nail Art Tier 2', price: 10, priceFrom: true, duration: 15, description: 'A step up from Tier 1, with additional design details or nail-art elements.', addOn: true },
-      { id: 'nail-art-tier-3', name: 'Nail Art Tier 3', price: 15, priceFrom: true, duration: 30, description: 'More involved designs with added details and multiple nail-art elements.', addOn: true },
-      { id: 'nail-art-tier-4', name: 'Nail Art Tier 4', price: 20, priceFrom: true, duration: 45, description: 'Detailed nail art with more layers, accents, or decorative elements across the set.', addOn: true },
-      { id: 'nail-art-tier-5', name: 'Nail Art Tier 5', price: 25, duration: 90, description: 'Highly detailed nail art with several added design elements and a more elaborate overall look.', addOn: true },
-      { id: 'nail-art-tier-6', name: 'Nail Art Tier 6', price: 30, priceFrom: true, duration: 150, description: 'The most intricate design tier, with the greatest level of detail and multiple nail-art add-ons throughout the set.', addOn: true },
+      { id: 'nail-art-tier-2', name: 'Nail Art Tier 2', price: 10, priceFrom: true, duration: 15, description: "Choose up to two design options from the Tier 1 list only.", addOn: true },
+      { id: 'nail-art-tier-3', name: 'Nail Art Tier 3', price: 15, priceFrom: true, duration: 30, description: "Choose up to three options from the previous tiers or these additional designs: Chrome isolation, 3D shapes, 3D lines, simple character art, additional gems, or texture variations.", addOn: true },
+      { id: 'nail-art-tier-4', name: 'Nail Art Tier 4', price: 20, priceFrom: true, duration: 45, description: "Choose up to four options from Tiers 1–3. Highly detailed Tier 5–6 designs are excluded.", addOn: true },
+      { id: 'nail-art-tier-5', name: 'Nail Art Tier 5', price: null, priceVaries: true, duration: 90, description: "Choose five or more options, including all previous designs and these intricate options: Detailed character art, hand-painted nail art, complex line work, nail piercings, calligraphy, or extensive gem placement. Please DM me with inspiration pictures for a personalized quote.", addOn: true },
+      { id: 'nail-art-tier-6', name: 'Nail Art Tier 6', price: null, priceVaries: true, duration: 150, description: "For exceptionally elaborate, fully customized and time-intensive sets. All design options are available with no limit on combinations. Please DM me with inspiration pictures for a personalized quote.", addOn: true },
       { id: 'foreign-removal-addon', name: 'FOREIGN removal', price: 15, duration: 35, description: 'Adds foreign product removal to an appointment.', addOn: true },
       { id: 'regular-removal-addon', name: 'Regular Removal', price: 10, duration: 30, description: 'Adds removal of a set originally done by me.', addOn: true },
     ],
@@ -116,7 +117,8 @@ export function getService(id: string) {
   return allServices.find((s) => s.id === id);
 }
 
-export function formatPrice(s: Pick<Service, 'price' | 'priceFrom'>) {
+export function formatPrice(s: Pick<Service, 'price' | 'priceFrom' | 'priceVaries'>) {
+  if (s.priceVaries) return 'Price Varies';
   if (s.price == null) return 'Price not listed';
   return `$${s.price}${s.priceFrom ? '+' : ''}`;
 }
