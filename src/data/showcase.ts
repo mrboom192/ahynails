@@ -19,4 +19,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'square',
     position: '50% 57%',
   },
+  {
+    id: 'pastel-florals',
+    title: 'Pastel + Florals',
+    caption: 'Tier 5 Nail Art | Freestyle',
+    image: '/images/showcase/pastel-florals.webp',
+    alt: 'Long pastel stiletto nails with sculpted pink flowers, colorful swirls, white line art and sparkling gems.',
+    shape: 'square',
+    position: '50% 56%',
+  },
 ];
