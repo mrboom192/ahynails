@@ -5,7 +5,7 @@
  * Portraits are displayed in components/sections/About.astro.
  */
 export const about = {
-  heading: 'Meet your nail artist',
+  heading: '˙⋆✮ Meet your Nail Artist ִ࣪𖤐.ᐟ',
   intro:
     'Hi, I’m Amy — the hands (and heart) behind AHYNAILS. I believe a great set of nails is a tiny, wearable piece of art that makes you smile every time you look down.',
   paragraphs: [
