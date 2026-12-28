@@ -1,7 +1,7 @@
 ---
 /** Accessible accordion using native <details>/<summary> (works without JS). */
 import { faq } from '../../data/faq';
-import { approvals } from '../../data/site';
+import { approvals, site } from '../../data/site';
 import DraftNotice from '../ui/DraftNotice.astro';
 import Icon from '../ui/Icon.astro';
 
@@ -10,6 +10,7 @@ interface Props {
 }
 const { limit } = Astro.props;
 const items = limit ? faq.slice(0, limit) : faq;
+const instagram = site.socials.find((s) => s.label === 'Instagram');
 ---
 
 <DraftNotice show={!approvals.faq} class="mb-8">Draft answers — pending confirmation in <code>src/data/faq.ts</code>.</DraftNotice>
@@ -25,7 +26,7 @@ const items = limit ? faq.slice(0, limit) : faq;
           </span>
         </summary>
         <div class="faq-body">
-          <p class="max-w-2xl whitespace-pre-line pb-7 pr-4 sm:pr-12 text-[0.95rem] leading-relaxed text-charcoal/80">{item.a}</p>
+          <p class="max-w-2xl whitespace-pre-line pb-7 pr-4 sm:pr-12 text-[0.95rem] leading-relaxed text-charcoal/80">{item.a}{item.instagram && instagram?.url && <> <a class="link-underline font-medium text-botanical underline" href={instagram.url} target="_blank" rel="noopener noreferrer">Message me on Instagram ({instagram.handle})</a>.</>}</p>
         </div>
       </details>
     ))

@@ -5,6 +5,7 @@
 export interface FaqItem {
   q: string;
   a: string;
+  instagram?: boolean;
 }
 
 export const faq: FaqItem[] = [
@@ -23,6 +24,11 @@ export const faq: FaqItem[] = [
   {
     q: 'How is nail art priced?',
     a: 'Art is priced by complexity — simple accents cost less than fully hand-painted or 3D sets. Send me your inspiration photos and I’ll give you an estimate before your appointment.',
+  },
+  {
+    q: 'Do You do service for service?',
+    a: 'YES OF COURSE! Please reach out to me personally on my social media. I love doing service-for-service trades, whether it’s hair, tattooing, lashes, facials, etc. ♡',
+    instagram: true,
   },
   {
     q: 'Can I bring inspiration photos?',
