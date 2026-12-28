@@ -7,12 +7,11 @@
  * - gentle auto-drift that pauses on any interaction / offscreen / reduced motion
  * - click opens the shared lightbox
  */
-import type { GalleryItem } from '../../data/placeholderGallery';
-import NailArt from '../art/NailArt.astro';
+import type { ShowcaseItem } from '../../data/showcase';
 import Icon from '../ui/Icon.astro';
 
 interface Props {
-  items: GalleryItem[];
+  items: ShowcaseItem[];
   label?: string;
   autoplay?: boolean;
 }
@@ -53,7 +52,7 @@ const offsets = ['0rem', '2.5rem', '0.75rem', '3.25rem', '1.25rem', '0rem', '2re
                 data-lightbox-group="showcase"
                 data-id={item.id}
                 data-title={item.title}
-                data-caption={`Illustrated placeholder · ${item.caption}`}
+                data-caption={item.caption}
                 data-book="/book"
                 aria-label={`View ${item.title} larger`}
               >
@@ -62,10 +61,13 @@ const offsets = ['0rem', '2.5rem', '0.75rem', '3.25rem', '1.25rem', '0rem', '2re
                   {i % 3 === 2 && <span class="tape tape-pink -top-3 right-6 z-10 rotate-[5deg]" />}
                   <div class={`relative overflow-hidden ${shapeClass[shape]}`}>
                     <div class="slide-img h-full w-full" data-lightbox-art>
-                      <NailArt
+                      <img
+                        src={item.image}
                         alt={item.alt}
-                        motifs={item.motifs}
-                        tint={item.tint}
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        class="showcase-photo block h-full w-full object-cover"
+                        style={`object-position: ${item.position ?? 'center'}`}
                       />
                     </div>
                     <span class="expand-hint absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-ivory/85 text-botanical">
