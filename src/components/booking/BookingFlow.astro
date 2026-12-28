@@ -11,7 +11,7 @@ import { serviceCategories, allServices, formatPrice, formatDuration } from '../
 import { gallery } from '../../data/gallery';
 import { policies } from '../../data/policies';
 import { bookingConfig } from '../../data/booking';
-import { approvals, site } from '../../data/site';
+import { approvals } from '../../data/site';
 import { getSchedulingProvider } from '../../lib/scheduling';
 import DraftNotice from '../ui/DraftNotice.astro';
 import SocialLinks from '../ui/SocialLinks.astro';
@@ -59,10 +59,10 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
     </ol>
 
     <div class="hidden items-center gap-4 rounded-2xl border border-botanical/20 bg-blush/40 p-4" data-inspo-banner>
-      <p class="text-sm">Inspired by <strong class="font-serif text-lg italic text-botanical" data-inspo-name></strong>. Mention it in your booking notes so Amy can plan your design.</p>
+      <p class="text-sm">Inspired by <strong class="font-serif text-lg italic text-botanical" data-inspo-name></strong>. Mention it in your booking notes so I can plan your design.</p>
     </div>
 
-    <DraftNotice show={!approvals.services}>Sample services and prices — not yet confirmed by Amy.</DraftNotice>
+    <DraftNotice show={!approvals.services}>Sample services and prices — not yet confirmed.</DraftNotice>
 
     <!-- Step 1 -->
     <fieldset class="step" data-step="1">
@@ -115,7 +115,7 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
     <!-- Step 3 -->
     <fieldset class="step" data-step="3">
       <legend class="step-legend"><span class="step-no">03</span> Review the policies</legend>
-      <DraftNotice show={!approvals.policies} class="mt-4">Draft policy wording — pending Amy’s approval.</DraftNotice>
+      <DraftNotice show={!approvals.policies} class="mt-4">Draft policy wording — pending approval.</DraftNotice>
       <ul class="mt-6 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
         {policies.slice(0, 6).map((p) => (
           <li class="flex gap-3"><Icon name={p.icon} class="mt-0.5 h-4 w-4 shrink-0 text-olive" /><span><strong class="font-medium text-botanical">{p.title}.</strong> {p.body[0]}</span></li>
@@ -140,7 +140,7 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
           </button>
           {provider.presentation === 'link' && <p class="mt-3 text-xs text-charcoal/60">Opens {provider.label} in a new tab.</p>}
           <div class="mt-8 hidden overflow-hidden rounded-3xl border border-botanical/20 bg-white" data-scheduler>
-            <iframe title={`Book with ${site.name} — ${provider.label}`} class="h-[min(1100px,90dvh)] w-full" loading="lazy" data-scheduler-frame></iframe>
+            <iframe title={`Book with me — ${provider.label}`} class="h-[min(1100px,90dvh)] w-full" loading="lazy" data-scheduler-frame></iframe>
           </div>
         </>
       ) : (
@@ -148,10 +148,10 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
           <p class="placeholder-chip">Scheduling not connected</p>
           <h3 class="mt-4 max-w-md font-serif text-3xl leading-tight">Online booking is opening soon</h3>
           <p class="mt-3 max-w-md text-sm leading-relaxed text-charcoal/80">
-            In the meantime, send Amy a message with your chosen service (summarised on this page) and your inspiration photos.
+            In the meantime, send me a message with your chosen service (summarised on this page) and your inspiration photos.
           </p>
           <SocialLinks class="mt-6 flex items-center gap-5 text-botanical" iconClass="h-7 w-7" />
-          <a href="/contact" class="btn btn-ghost mt-6">Contact Amy</a>
+          <a href="/contact" class="btn btn-ghost mt-6">Contact me</a>
         </div>
       )}
     </fieldset>

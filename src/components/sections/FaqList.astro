@@ -12,7 +12,7 @@ const { limit } = Astro.props;
 const items = limit ? faq.slice(0, limit) : faq;
 ---
 
-<DraftNotice show={!approvals.faq} class="mb-8">Draft answers — to be confirmed by Amy in <code>src/data/faq.ts</code>.</DraftNotice>
+<DraftNotice show={!approvals.faq} class="mb-8">Draft answers — pending confirmation in <code>src/data/faq.ts</code>.</DraftNotice>
 
 <div class="divide-y divide-botanical/20 border-y border-botanical/20">
   {

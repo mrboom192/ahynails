@@ -24,10 +24,11 @@ export interface BusinessHours {
 export const site = {
   name: 'AHYNAILS',
   artist: 'Amy Nguyen',
-  tagline: 'Nail artistry by Amy Nguyen',
+  salon: 'Magnifique Nails',
+  tagline: 'Nail artist at Magnifique Nails',
   headline: 'Pretty little details, made just for you.',
   description:
-    'AHYNAILS is the independent nail studio of artist Amy Nguyen — custom Gel-X, structured gel and hand-painted nail art with a romantic, botanical touch.',
+    'I’m a nail artist based in Mooresville, North Carolina, working at Magnifique Nails. I specialize in custom Gel-X, structured gel, and hand-painted nail art.',
   locale: 'en_US',
 
   /** Shown in footer + contact page. `null` = hidden. */
@@ -36,7 +37,7 @@ export const site = {
     phone: null as string | null,
     /** Public city / neighbourhood only — never a home address. */
     area: null as string | null, // e.g. 'Westminster, CA'
-    /** Full studio address, only if Amy wants it public. */
+    /** Full salon address, only if Amy wants it public. */
     address: null as string | null,
   },
 
@@ -52,7 +53,7 @@ export const site = {
 /** Main navigation (sidebar + mobile menu). */
 export const navigation = [
   { label: 'Home', href: '/' },
-  { label: 'About Amy', href: '/about' },
+  { label: 'About Me', href: '/about' },
   { label: 'Nail Art Designs', href: '/gallery' },
   { label: 'Services & Prices', href: '/services' },
   { label: 'Booking Policies', href: '/policies' },

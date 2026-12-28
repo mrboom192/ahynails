@@ -15,14 +15,15 @@ const { title, description = site.description, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · AHYNAILS` : `AHYNAILS · ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
-// Local-business structured data — only includes verified fields.
+// Nail artist structured data — only includes verified fields.
 const ld: Record<string, unknown> = {
   '@context': 'https://schema.org',
-  '@type': 'NailSalon',
-  name: site.name,
+  '@type': 'Person',
+  name: site.artist,
+  jobTitle: 'Nail Artist',
   description: site.description,
   url: Astro.site?.toString(),
-  founder: { '@type': 'Person', name: site.artist },
+  worksFor: { '@type': 'NailSalon', name: site.salon },
 };
 if (site.contact.email) ld.email = site.contact.email;
 if (site.contact.phone) ld.telephone = site.contact.phone;

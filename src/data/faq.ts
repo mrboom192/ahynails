@@ -22,11 +22,11 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'How is nail art priced?',
-    a: 'Art is priced by complexity — simple accents cost less than fully hand-painted or 3D sets. Send your inspiration photos and Amy will give you an estimate before your appointment.',
+    a: 'Art is priced by complexity — simple accents cost less than fully hand-painted or 3D sets. Send me your inspiration photos and I’ll give you an estimate before your appointment.',
   },
   {
     q: 'Can I bring inspiration photos?',
-    a: 'Yes, please! Screenshots from Instagram, TikTok or Pinterest are perfect. Amy will adapt the design to your nail shape and length, and add her own creative touch.',
+    a: 'Yes, please! Screenshots from Instagram, TikTok or Pinterest are perfect. I’ll adapt the design to your nail shape and length and add my own creative touch.',
   },
   {
     q: 'Is a deposit required?',

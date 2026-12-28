@@ -100,7 +100,7 @@ export const serviceCategories: ServiceCategory[] = [
       { id: 'nail-art-tier-5', name: 'Nail Art Tier 5', price: 25, duration: 90, description: 'Highly detailed nail art with several added design elements and a more elaborate overall look.', addOn: true },
       { id: 'nail-art-tier-6', name: 'Nail Art Tier 6', price: 30, priceFrom: true, duration: 150, description: 'The most intricate design tier, with the greatest level of detail and multiple nail-art add-ons throughout the set.', addOn: true },
       { id: 'foreign-removal-addon', name: 'FOREIGN removal', price: 15, duration: 35, description: 'Adds foreign product removal to an appointment.', addOn: true },
-      { id: 'regular-removal-addon', name: 'Regular Removal', price: 10, duration: 30, description: 'Adds removal of a set originally done by AHYNAILS.', addOn: true },
+      { id: 'regular-removal-addon', name: 'Regular Removal', price: 10, duration: 30, description: 'Adds removal of a set originally done by me.', addOn: true },
     ],
   },
 ];

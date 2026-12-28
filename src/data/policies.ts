@@ -110,7 +110,7 @@ export const policies: Policy[] = [
     icon: 'cross',
     body: [
       "I reserve the right to refuse or discontinue service at any time if a client's nails or skin show signs of infection, irritation, or any condition that may make the service unsafe.",
-      'I also reserve the right to refuse service to anyone who is disrespectful, inappropriate, or does not comply with my salon policies.',
+      'I also reserve the right to refuse service to anyone who is disrespectful, inappropriate, or does not comply with my booking policies.',
       'Services may be declined if the requested design, length, or enhancement is outside my current skill set or cannot be completed safely.',
       'If I believe a service may cause damage to your natural nails or compromise your nail health, I may recommend an alternative service or decline the appointment.',
       'Your safety, comfort, and nail health will always come first.',
