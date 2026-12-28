@@ -37,4 +37,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'square',
     position: '50% 42%',
   },
+  {
+    id: 'horror-nails',
+    title: 'Horror Nails',
+    caption: 'Tier 6 Nail Art',
+    image: '/images/showcase/horror-nails.webp',
+    alt: 'Red and black pointed gothic horror nails with raised textures, silver stitch details and dark gems.',
+    shape: 'square',
+    position: '50% 68%',
+  },
 ];
