@@ -92,7 +92,7 @@ export const serviceCategories: ServiceCategory[] = [
         price: 5,
         priceFrom: true,
         duration: 5,
-        description: "Choose one design option. Limited gems, French tips, ombré, aura, chrome, accent nails, polka dots, limited blooming gel, simple line art, cat eye, or lace.",
+        description: "Choose one design option. Limited gems, French tips, ombré, aura, chrome, accent nails, polka dots, limited blooming gel, limited 3D, simple line art, cat eye, or lace.",
         addOn: true,
       },
       { id: 'nail-art-tier-2', name: 'Nail Art Tier 2', price: 10, priceFrom: true, duration: 15, description: "Choose up to two design options from the Tier 1 list only.", addOn: true },
