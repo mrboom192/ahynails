@@ -20,6 +20,15 @@ export const featuredPhotos: ShowcaseItem[] = [
     position: '50% 57%',
   },
   {
+    id: 'cool-fish',
+    title: 'Cool Fish',
+    caption: 'Tier 4 Nail Art',
+    image: '/images/showcase/cool-fish.webp',
+    alt: 'Almond nails featuring orange fish, blue and white porcelain-inspired patterns and raised orange shell textures.',
+    shape: 'square',
+    position: '50% 65%',
+  },
+  {
     id: 'pastel-florals',
     title: 'Pastel + Florals',
     caption: 'Tier 5 Nail Art | Freestyle',
@@ -36,6 +45,15 @@ export const featuredPhotos: ShowcaseItem[] = [
     alt: 'Bright summer nails with tropical fruit designs, pink sculpted flowers, lime green tips and gold accents.',
     shape: 'square',
     position: '50% 42%',
+  },
+  {
+    id: '3d-hippers',
+    title: '3D Hippers',
+    caption: 'Tier 5 Nail Art',
+    image: '/images/showcase/3d-hippers.webp',
+    alt: 'Turquoise and brown patterned nails with sculpted 3D character charms, polka dots, stripes and swirls.',
+    shape: 'square',
+    position: '50% 95%',
   },
   {
     id: 'horror-nails',
@@ -74,15 +92,6 @@ export const featuredPhotos: ShowcaseItem[] = [
     position: '50% 65%',
   },
   {
-    id: 'cool-fish',
-    title: 'Cool Fish',
-    caption: 'Tier 4 Nail Art',
-    image: '/images/showcase/cool-fish.webp',
-    alt: 'Almond nails featuring orange fish, blue and white porcelain-inspired patterns and raised orange shell textures.',
-    shape: 'square',
-    position: '50% 65%',
-  },
-  {
     id: 'alternative-maximalism',
     title: 'Alternative Maximalism',
     caption: 'Tier 6 Nail Art',
@@ -108,14 +117,5 @@ export const featuredPhotos: ShowcaseItem[] = [
     alt: 'Festive red, green and silver Christmas nails with candy cane stripes, plaid, snowflakes, character art and jewel accents.',
     shape: 'portrait',
     position: '55% 50%',
-  },
-  {
-    id: '3d-hippers',
-    title: '3D Hippers',
-    caption: 'Tier 5 Nail Art',
-    image: '/images/showcase/3d-hippers.webp',
-    alt: 'Turquoise and brown patterned nails with sculpted 3D character charms, polka dots, stripes and swirls.',
-    shape: 'square',
-    position: '50% 95%',
   },
 ];
