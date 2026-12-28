@@ -11,12 +11,12 @@ const hasDetails = Boolean(email || phone || area || address || site.socials.som
 ---
 
 <Layout title="Contact" description="Get in touch with me about nail appointments and designs at Magnifique Nails.">
-  <PageHeader eyebrow="Contact" title="Say hello" script="I’d love to hear from you" intro="For bookings, please use the Book Appointment page. For questions about designs, availability or collaborations, reach out below." />
+  <PageHeader eyebrow="Contact" title="Bookings" intro="For bookings, please use the Book Appointment page. For questions about designs, availability or collaborations, reach out below." />
 
   <div class="mx-auto grid max-w-6xl gap-6 px-5 pb-24 sm:px-10 md:grid-cols-2 lg:px-16">
     <div class="card-outline relative overflow-hidden p-8 sm:p-10" data-reveal>
       <h2 class="font-serif text-3xl">Salon & contact details</h2>
-      <p class="mt-4 text-charcoal/80">You can find me at {site.salon}.</p>
+      <p class="mt-4 text-charcoal/80">Located at {site.salon}.</p>
       {hasDetails ? (
         <ul class="mt-8 space-y-5">
           {email && <li class="flex items-center gap-3"><Icon name="mail" /><a class="link-underline" href={`mailto:${email}`}>{email}</a></li>}
@@ -49,7 +49,7 @@ const hasDetails = Boolean(email || phone || area || address || site.socials.som
 
     <div class="card-outline relative overflow-hidden bg-blush/40! p-8 sm:p-10" data-reveal style="--reveal-delay:.1s">
       <h2 class="font-serif text-3xl">Follow along</h2>
-      <p class="mt-4 text-charcoal/80">Follow me for new sets, appointment availability, and a look behind the scenes.</p>
+      <p class="mt-4 text-charcoal/80">Follow me for new sets and appointment availability.</p>
       <SocialLinks class="mt-8 flex items-center gap-6 text-botanical" iconClass="h-8 w-8" />
       <a href="/book" class="btn btn-primary mt-10">Book Appointment</a>
     </div>
