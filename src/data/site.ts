@@ -71,6 +71,6 @@ export const approvals = {
   bio: true,
   services: true,
   policies: true,
-  faq: false,
+  faq: true,
   gallery: true,
 } as const;

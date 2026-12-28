@@ -1,6 +1,6 @@
 /**
  * Frequently asked questions.
- * ⚠️  DRAFT answers — confirm with Amy (`approvals.faq`).
+ * Public booking FAQ.
  */
 export interface FaqItem {
   q: string;
