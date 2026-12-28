@@ -14,8 +14,10 @@ interface Props {
   items: ShowcaseItem[];
   label?: string;
   autoplay?: boolean;
+  compact?: boolean;
+  group?: string;
 }
-const { items, label = 'Featured nail designs', autoplay = true } = Astro.props;
+const { items, label = 'Featured nail designs', autoplay = true, compact = false, group = 'showcase' } = Astro.props;
 
 const shapeClass = {
   tall: 'w-[14.5rem] sm:w-[18rem] aspect-[2/3]',
@@ -26,7 +28,7 @@ const tilts = ['-1.6deg', '1.2deg', '-0.6deg', '2deg', '-2deg', '0.8deg', '-1deg
 const offsets = ['0rem', '2.5rem', '0.75rem', '3.25rem', '1.25rem', '0rem', '2rem'];
 ---
 
-<div class="showcase relative" data-showcase data-autoplay={autoplay ? 'true' : 'false'}>
+<div class:list={["showcase relative", { "showcase-compact": compact }]} data-showcase data-autoplay={autoplay ? 'true' : 'false'}>
   <div
     class="track flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain px-5 pb-16 pt-6 sm:gap-10 sm:px-10 lg:px-16"
     tabindex="0"
@@ -42,14 +44,14 @@ const offsets = ['0rem', '2.5rem', '0.75rem', '3.25rem', '1.25rem', '0rem', '2re
           return (
             <li
               class="slide shrink-0 snap-center sm:snap-start"
-              style={`--tilt:${tilts[i % tilts.length]}; margin-top:${offsets[i % offsets.length]}`}
+              style={`--tilt:${tilts[i % tilts.length]}; margin-top:${compact ? (i % 2 ? ".65rem" : "0rem") : offsets[i % offsets.length]}`}
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${items.length}: ${item.title}`}
             >
               <button
                 type="button"
                 class="slide-card group block text-left"
-                data-lightbox-group="showcase"
+                data-lightbox-group={group}
                 data-id={item.id}
                 data-title={item.title}
                 data-caption={item.caption}
@@ -59,7 +61,7 @@ const offsets = ['0rem', '2.5rem', '0.75rem', '3.25rem', '1.25rem', '0rem', '2re
                 <figure class="polaroid relative">
                   {i % 3 === 0 && <span class="tape -top-3 left-6 z-10 rotate-[-4deg]" />}
                   {i % 3 === 2 && <span class="tape tape-pink -top-3 right-6 z-10 rotate-[5deg]" />}
-                  <div class={`relative overflow-hidden ${shapeClass[shape]}`}>
+                  <div class={`relative overflow-hidden ${compact ? "mini-photo" : shapeClass[shape]}`}>
                     <div class="slide-img h-full w-full" data-lightbox-art>
                       <img
                         src={item.image}
@@ -75,24 +77,24 @@ const offsets = ['0rem', '2.5rem', '0.75rem', '3.25rem', '1.25rem', '0rem', '2re
                     </span>
                   </div>
                   <figcaption class="absolute inset-x-3 bottom-2 flex items-baseline justify-between gap-2">
-                    <span class="font-serif text-xl italic leading-none text-botanical">{item.title}</span>
-                    <span class="text-[0.6rem] uppercase tracking-[0.2em] text-olive-ink">
+                    <span class:list={["font-serif italic leading-none text-botanical", compact ? "text-lg" : "text-xl"]}>{item.title}</span>
+                    {!compact && <span class="text-[0.6rem] uppercase tracking-[0.2em] text-olive-ink">
                       No. {String(i + 1).padStart(2, '0')}
-                    </span>
+                    </span>}
                   </figcaption>
                 </figure>
-                <p class="mt-3 max-w-[18rem] px-1 text-[0.8rem] leading-snug text-charcoal/75">{item.caption}</p>
+                <p class:list={["mt-3 px-1 text-[0.8rem] leading-snug text-charcoal/75", compact ? "max-w-[12rem]" : "max-w-[18rem]"]}>{item.caption}</p>
               </button>
             </li>
           );
         })
       }
-      <li class="shrink-0 snap-end self-center pr-5 sm:pr-10" aria-hidden="false">
+      {!compact && <li class="shrink-0 snap-end self-center pr-5 sm:pr-10" aria-hidden="false">
         <a href="/gallery" class="group grid h-56 w-48 place-content-center gap-3 rounded-[999px] border border-botanical/30 text-center transition-colors hover:bg-blush/60">
           <span class="font-serif text-2xl italic text-botanical">Explore<br />nail art designs</span>
           <Icon name="arrow-right" class="mx-auto h-5 w-5 text-botanical transition-transform group-hover:translate-x-1" />
         </a>
-      </li>
+      </li>}
     </ul>
   </div>
 
@@ -111,6 +113,13 @@ const offsets = ['0rem', '2.5rem', '0.75rem', '3.25rem', '1.25rem', '0rem', '2re
 </div>
 
 <style>
+  .showcase-compact { width: 100%; max-width: 33rem; min-width: 0; margin-inline: auto; }
+  .showcase-compact .track { padding: 1.1rem .8rem 1.3rem; scroll-padding-inline: .8rem; gap: 1rem; }
+  .showcase-compact .track ul { gap: 1.15rem; }
+  .showcase-compact .mini-photo { width: clamp(9rem, 36vw, 12rem); aspect-ratio: 7 / 8; }
+  .showcase-compact .tape { width: 3.75rem; height: 1rem; }
+  .showcase-compact .ctrl { width: 2.3rem; height: 2.3rem; }
+  .showcase-compact > div:last-child { padding-inline: .8rem; gap: .65rem; }
   .track {
     scrollbar-width: none;
     cursor: grab;
@@ -174,7 +183,8 @@ const offsets = ['0rem', '2.5rem', '0.75rem', '3.25rem', '1.25rem', '0rem', '2re
     const maxScroll = () => track.scrollWidth - track.clientWidth;
     const step = () => {
       const card = track.querySelector<HTMLElement>('.slide');
-      return card ? card.offsetWidth + 40 : track.clientWidth * 0.8;
+      const gap = card?.parentElement ? parseFloat(getComputedStyle(card.parentElement).columnGap) || 0 : 0;
+      return card ? card.offsetWidth + gap : track.clientWidth * 0.8;
     };
 
     // ── progress ───────────────────────────────
