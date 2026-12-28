@@ -117,4 +117,27 @@ export const tierExamples: Partial<Record<number, ShowcaseItem[]>> = {
       alt: 'Black, white and blue almond nails with detailed painted characters, a clock motif and dramatic swirling designs.',
     },
   ],
+  6: [
+    {
+      id: 'tier-6-gilded-marble',
+      title: 'Gilded marble',
+      caption: 'Intricate marbling + chrome isolation + sculpted 3D textures + complex line work + gem detailing.',
+      image: '/images/tiers/tier-6/gilded-marble.webp',
+      alt: 'Rich amber, cream and smoky brown nails with raised gold chrome outlines, intricate marbling, swirls and jewel accents.',
+    },
+    {
+      id: 'tier-6-gothic-chrome',
+      title: 'Gothic chrome',
+      caption: 'Detailed calligraphy + chrome isolation + intricate line work + metallic charms, chains and gems.',
+      image: '/images/tiers/tier-6/gothic-chrome.webp',
+      alt: 'Black and silver pointed nails with intricate metallic line art, lettering, crosses, chains, studs and reflective chrome details.',
+    },
+    {
+      id: 'tier-6-manga-horror',
+      title: 'Horror manga',
+      caption: 'Highly detailed hand-painted character art + complex fine line work + full-set custom illustrations.',
+      image: '/images/tiers/tier-6/manga-horror.webp',
+      alt: 'Black and white almond nails featuring detailed horror manga portraits, expressive faces and intricate hand-painted illustrations.',
+    },
+  ],
 };
