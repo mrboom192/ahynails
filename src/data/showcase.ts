@@ -64,4 +64,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'square',
     position: '50% 98%',
   },
+  {
+    id: 'nude-line-work',
+    title: 'Nude Line-work',
+    caption: 'Tier 5 Nail Art',
+    image: '/images/showcase/nude-line-work.webp',
+    alt: 'Nude, white and smoky gray nails with intricate silver line-work, sculpted accents, a butterfly and pearl details.',
+    shape: 'square',
+    position: '50% 65%',
+  },
 ];
