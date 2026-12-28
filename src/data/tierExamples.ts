@@ -71,4 +71,27 @@ export const tierExamples: Partial<Record<number, ShowcaseItem[]>> = {
       alt: 'Bright lime green French tips with turquoise blooming gel patterns and hand-painted kiwi slices.',
     },
   ],
+  4: [
+    {
+      id: 'tier-4-polka-florals',
+      title: 'Polka florals',
+      caption: 'Four design options: French tips + polka dots + 3D flowers + gems.',
+      image: '/images/tiers/tier-4/polka-florals.webp',
+      alt: 'Pink almond nails with white French tips, black polka dots, raised pink flowers and tiny gold gems.',
+    },
+    {
+      id: 'tier-4-cool-fish',
+      title: 'Cool fish',
+      caption: 'Four design options: French tips + special designs + simple character art + 3D.',
+      image: '/images/tiers/tier-4/cool-fish.webp',
+      alt: 'Orange fish nail art with blue and white patterned French tips, raised shell details and bubble accents.',
+    },
+    {
+      id: 'tier-4-wild-florals',
+      title: 'Wild florals',
+      caption: 'Four design options: ombré + special lines + special flowers + gems.',
+      image: '/images/tiers/tier-4/wild-florals.webp',
+      alt: 'Square pink and white ombré nails with black patterned lines, red floral accents and gold gems.',
+    },
+  ],
 };
