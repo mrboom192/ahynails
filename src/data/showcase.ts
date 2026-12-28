@@ -82,4 +82,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'square',
     position: '50% 65%',
   },
+  {
+    id: 'cool-fish',
+    title: 'Cool Fish',
+    caption: 'Tier 4 Nail Art',
+    image: '/images/showcase/cool-fish.webp',
+    alt: 'Almond nails featuring orange fish, blue and white porcelain-inspired patterns and raised orange shell textures.',
+    shape: 'square',
+    position: '50% 65%',
+  },
 ];
