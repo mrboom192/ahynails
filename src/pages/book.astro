@@ -3,47 +3,135 @@ const bookingUrl = 'https://ahynails.as.me/';
 ---
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="refresh" content={`4;url=${bookingUrl}`} />
-<title>Booking · AHYNAILS</title>
-</head>
-<body>
-<main>
-<svg class="wallpaper" width="100%" height="100%" aria-hidden="true"><defs><pattern id="garden" width="240" height="260" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><g opacity=".52"><g transform="translate(55 55)"><ellipse rx="15" ry="33" fill="#dca2b4"/><ellipse rx="15" ry="33" fill="#dca2b4" transform="rotate(72)"/><ellipse rx="15" ry="33" fill="#dca2b4" transform="rotate(144)"/><ellipse rx="15" ry="33" fill="#dca2b4" transform="rotate(216)"/><ellipse rx="15" ry="33" fill="#dca2b4" transform="rotate(288)"/><circle r="8" fill="#e5c18b"/></g><g transform="translate(170 170)" fill="#b8a3c8"><ellipse rx="17" ry="32"/><ellipse rx="17" ry="32" transform="rotate(60)"/><ellipse rx="17" ry="32" transform="rotate(120)"/><circle r="7" fill="#e6c58e"/></g><path d="M75 90 Q110 145 145 175 M110 137 Q65 110 72 155 Q95 165 110 137 M130 155 Q170 110 180 140 Q160 165 130 155" fill="#a5b28b" stroke="#a5b28b" stroke-width="2"/><path d="M165 45 C110 0 105 85 165 45 C225 0 230 85 165 45 M165 45 Q145 85 125 95 M165 45 Q190 80 210 90" fill="none" stroke="#d998ae" stroke-width="8"/><g fill="#fffaf2"><circle cx="25" cy="180" r="5"/><circle cx="215" cy="110" r="5"/></g><path d="M30 115 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#d8b77c"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#garden)"/></svg>
-<div class="content">
-<div class="stage" aria-hidden="true">
-<svg class="wheel" viewBox="0 0 240 240"><defs><radialGradient id="disc"><stop stop-color="#eaf1d7"/><stop offset=".48" stop-color="#9eb58a"/><stop offset=".75" stop-color="#d8e6bd"/><stop offset="1" stop-color="#78966e"/></radialGradient><g id="flower"><ellipse rx="4" ry="9" fill="#edb2c5"/><ellipse rx="4" ry="9" fill="#edb2c5" transform="rotate(60)"/><ellipse rx="4" ry="9" fill="#edb2c5" transform="rotate(120)"/><circle r="2.5" fill="#fff3c8"/></g></defs><circle cx="120" cy="120" r="113" fill="url(#disc)" stroke="#f8f5e9" stroke-width="3"/>{[24,35,47,60,72,84,96,105].map(r=><circle cx="120" cy="120" r={r} fill="none" stroke="#fff8e8" stroke-width="1.5" opacity=".7" stroke-dasharray="2 4"/>)}{Array.from({length:14},(_,i)=><use href="#flower" transform={`translate(120 120) rotate(${i*360/14}) translate(0 -94)`}/>)}<circle cx="120" cy="120" r="30" fill="#f9e9ed" stroke="#fff" stroke-width="3"/><use href="#flower" transform="translate(120 120) scale(2.7)"/></svg>
-<div class="orbit"><svg class="butterfly" viewBox="0 0 80 70"><g class="wings" stroke="#bc7894" stroke-width="2"><path d="M39 35 C-4 -12 -12 46 31 40 C-3 77 37 81 40 42" fill="#f4b9ce"/><path d="M41 35 C84 -12 92 46 49 40 C83 77 43 81 40 42" fill="#f4b9ce"/><path d="M32 32 Q5 8 13 30 Q20 40 32 32 M48 32 Q75 8 67 30 Q60 40 48 32" fill="#c6d4a8"/></g><ellipse cx="40" cy="36" rx="4" ry="15" fill="#b87993"/><path d="M39 23 Q29 8 25 13 M41 23 Q51 8 55 13" fill="none" stroke="#b87993" stroke-width="2"/></svg></div>
-</div>
-<p class="brand">AHY<i>NAILS</i> ✧</p>
-<h1>Preparing your appointment</h1>
-<p role="status">Taking you to my booking page…</p>
-<a href={bookingUrl}>Continue to booking ♡</a>
-</div>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="refresh" content={`4;url=${bookingUrl}`} />
+    <meta name="theme-color" content="#f2dfe0" />
+    <title>Booking · AHYNAILS</title>
+    <link rel="preload" as="image" href="/images/booking/floral-wallpaper.webp" />
+    <link rel="preload" as="image" href="/images/booking/green-wheel.webp" />
+    <link rel="preload" as="image" href="/images/booking/pink-butterfly.webp" />
+  </head>
+  <body>
+    <main>
+      <div class="content">
+        <div class="stage" aria-hidden="true">
+          <img class="wheel" src="/images/booking/green-wheel.webp" width="438" height="435" alt="" />
+          <div class="orbit">
+            <div class="butterfly">
+              <img src="/images/booking/pink-butterfly.webp" width="319" height="500" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="status">
+          <h1 role="status">Redirecting to booking…</h1>
+          <a href={bookingUrl}>Continue to booking ♡</a>
+        </div>
+      </div>
+    </main>
+  </body>
 </html>
+
 <style>
-:global(*){box-sizing:border-box}
-:global(body){margin:0;background:#f8ece8;color:#43533e}
-main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;position:relative;overflow:hidden;padding:24px;background:radial-gradient(ellipse,#fff9f4 5%,#f3dce1 100%)}
-.wallpaper{position:absolute;inset:0;pointer-events:none;opacity:.75}
-.content{position:relative;text-align:center;background:radial-gradient(ellipse,#fff9f4ed 30%,#fff9f400 75%);padding:30px 12px;width:min(100%,460px)}
-.stage{width: min(62vw,250px);aspect-ratio:1;position:relative;margin:0 auto 40px}
-.wheel{width:100%;height:100%;animation:spin 3s linear infinite;filter:drop-shadow(0 8px 14px #728b6c55)}
-.orbit{position:absolute;inset:-18px;animation:spin 2.5s linear infinite}
-.butterfly{position:absolute;top:-13px;left:50%;width:65px;transform:translateX(-50%) rotate(90deg);filter:drop-shadow(0 3px 3px #a8758a44)}
-.wings{transform-origin:center;animation:flap .28s ease-in-out infinite alternate}
-.brand{font:28px Georgia,serif;letter-spacing:-1px;margin:0 0 18px}
-h1{font:normal 30px Georgia,serif;margin:0 0 12px}
-p[role]{font:15px system-ui,sans-serif;color:#80576a}
-a{display:inline-block;margin-top:18px;color:#43533e;font:13px system-ui,sans-serif;text-underline-offset:4px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes flap{to{transform:scaleX(.55)}}
-@media(prefers-reduced-motion:reduce){.wheel,.orbit,.wings{animation:none}}
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; background: #f2dfe0; color: #43533e; }
+
+  main {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 56px 24px;
+    background: #f2dfe0 url('/images/booking/floral-wallpaper.webp') center / cover no-repeat;
+  }
+
+  .content {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .stage {
+    position: relative;
+    width: min(62vw, 42vh, 280px);
+    aspect-ratio: 1;
+    margin-bottom: clamp(42px, 8vw, 58px);
+  }
+
+  .wheel {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: 49% 50%;
+    animation: spin 2.5s linear infinite;
+    filter: drop-shadow(0 6px 10px #596c4d55);
+  }
+
+  .orbit {
+    position: absolute;
+    inset: -9%;
+    animation: spin 2.2s linear infinite;
+    pointer-events: none;
+  }
+
+  .butterfly {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 23%;
+    transform: translate(-50%, -50%) rotate(75deg);
+    filter: drop-shadow(0 3px 3px #a4678055);
+  }
+
+  .butterfly img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 20% 57%;
+    animation: flutter .3s ease-in-out infinite alternate;
+  }
+
+  .status {
+    padding: 15px 23px;
+    border: 1px solid #fff9f3a8;
+    border-radius: 24px;
+    background: #fff8f1df;
+    box-shadow: 0 4px 20px #976e7920;
+  }
+
+  h1 {
+    margin: 0;
+    font: normal clamp(22px, 5vw, 28px)/1.2 Georgia, serif;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 4px 0;
+    color: #6f4758;
+    font: 13px/1.4 system-ui, sans-serif;
+    text-underline-offset: 4px;
+  }
+
+  a:focus-visible { outline: 2px solid #6f4758; outline-offset: 4px; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes flutter { to { transform: scaleX(.7) rotate(-5deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wheel, .orbit, .butterfly img { animation: none; }
+  }
+
+  @media (max-height: 420px) and (orientation: landscape) {
+    main { padding-block: 34px; }
+    .stage { margin-bottom: 28px; }
+  }
 </style>
-<script is:inline>
-window.setTimeout(() => window.location.replace('https://ahynails.as.me/'), 2800);
+
+<script is:inline define:vars={{ bookingUrl }}>
+  window.setTimeout(() => window.location.replace(bookingUrl), 2800);
 </script>
