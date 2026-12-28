@@ -11,8 +11,10 @@ import Icon from '../ui/Icon.astro';
 
 interface Props {
   variant?: 'preview' | 'full';
+  categoryFilter?: 'all' | 'nail-art' | 'services';
 }
-const { variant = 'preview' } = Astro.props;
+const { variant = 'preview', categoryFilter = 'all' } = Astro.props;
+const visibleCategories = serviceCategories.filter(c => categoryFilter === 'all' || (categoryFilter === 'nail-art' ? c.id === 'nail-art' : c.id !== 'nail-art'));
 const artGroups = [
   {
     "tiers": [
@@ -75,7 +77,7 @@ const tierRules = ['Choose ONE design option.', 'Choose TWO design options.', 'C
 {
   variant === 'preview' ? (
     <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {serviceCategories.map((cat, i) => (
+      {visibleCategories.map((cat, i) => (
         <li class="card-outline group relative flex flex-col p-7 transition-colors hover:bg-blush/40" data-reveal style={`--reveal-delay:${i * 0.07}s`}>
           <p class="eyebrow text-[0.6rem]!">{String(i + 1).padStart(2, '0')}</p>
           <h3 class="mt-3 font-serif text-[1.9rem] leading-none">{cat.name}</h3>
@@ -89,7 +91,7 @@ const tierRules = ['Choose ONE design option.', 'Choose TWO design options.', 'C
               </li>
             ))}
           </ul>
-          <a href={`/services#${cat.id}`} class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-botanical after:absolute after:inset-0">
+          <a href={cat.id === 'nail-art' ? '/nail-art-tiers' : `/services#${cat.id}`} class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-botanical after:absolute after:inset-0">
             <span class="link-underline">View details</span>
             <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </a>
@@ -108,7 +110,7 @@ const tierRules = ['Choose ONE design option.', 'Choose TWO design options.', 'C
     </ul>
   ) : (
     <div class="space-y-24">
-      {serviceCategories.map((cat, ci) => (
+      {visibleCategories.map((cat, ci) => (
         <section id={cat.id} aria-labelledby={`${cat.id}-title`} class="scroll-mt-24">
           <div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-botanical/20 pb-6" data-reveal>
             <div>
