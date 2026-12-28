@@ -109,4 +109,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'square',
     position: '50% 58%',
   },
+  {
+    id: 'tis-the-szn',
+    title: 'Tis The Szn!',
+    caption: 'Tier 5 Nail Art',
+    image: '/images/showcase/tis-the-szn.webp',
+    alt: 'Festive red, green and silver Christmas nails with candy cane stripes, plaid, snowflakes, character art and jewel accents.',
+    shape: 'portrait',
+    position: '55% 50%',
+  },
 ];
