@@ -109,4 +109,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'portrait',
     position: '55% 50%',
   },
+  {
+    id: '3d-hippers',
+    title: '3D Hippers',
+    caption: 'Tier 5 Nail Art',
+    image: '/images/showcase/3d-hippers.webp',
+    alt: 'Turquoise and brown patterned nails with sculpted 3D character charms, polka dots, stripes and swirls.',
+    shape: 'square',
+    position: '50% 95%',
+  },
 ];
