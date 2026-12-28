@@ -51,6 +51,8 @@ export const policies: Policy[] = [
     body: [
       'I currently accept: Venmo, Zelle, Cash, and Tap to Pay.',
       'No upfront payment is required to book an appointment.',
+      'Please note that the price displayed when booking is not your final checkout price. Your total may vary depending on the services performed, nail art, and any additional add-ons.',
+      'Checkout takes place after your service is completed, and payment is due at that time.',
     ],
   },
   {
