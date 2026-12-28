@@ -5,13 +5,11 @@ import NailShowcase from '../components/gallery/NailShowcase.astro';
 import Lightbox from '../components/gallery/Lightbox.astro';
 import { featuredPhotos } from '../data/showcase';
 import About from '../components/sections/About.astro';
-import ServicesMenu from '../components/sections/ServicesMenu.astro';
 import PolicyGrid from '../components/sections/PolicyGrid.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import FaqList from '../components/sections/FaqList.astro';
 import FinalCta from '../components/sections/FinalCta.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
-import Icon from '../components/ui/Icon.astro';
 ---
 
 <Layout>
@@ -34,18 +32,6 @@ import Icon from '../components/ui/Icon.astro';
 
   <About />
 
-  <section class="relative px-5 py-24 sm:px-10 lg:px-16 lg:py-28" aria-labelledby="services-title">
-    <div class="mx-auto max-w-6xl">
-      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading eyebrow="Menu" title="Services & prices" script="a little menu of pretty things" id="services-title" />
-        <a href="/services" class="group inline-flex items-center gap-2 text-sm font-medium text-botanical" data-reveal>
-          <span class="link-underline">Full service menu</span>
-          <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </a>
-      </div>
-      <ServicesMenu variant="preview" />
-    </div>
-  </section>
 
   <section id="booking-policies" class="relative border-t border-botanical/10 bg-cream/30 px-5 py-24 sm:px-10 lg:px-16 lg:py-28" aria-labelledby="policies-title">
     <div class="mx-auto max-w-6xl">
