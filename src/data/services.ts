@@ -1,7 +1,6 @@
 /**
  * AHYNAILS service menu — transcribed from the current Acuity booking page.
  */
-import type { NailMotif } from './gallery';
 
 export interface Service {
   id: string;
@@ -11,8 +10,6 @@ export interface Service {
   priceFrom?: boolean;
   duration: number | null;
   description: string;
-  motif?: NailMotif[];
-  examples?: { src: string; alt: string }[];
   externalIds?: { acuity?: string; square?: string };
   addOn?: boolean;
 }
@@ -36,7 +33,6 @@ export const serviceCategories: ServiceCategory[] = [
         price: 60,
         duration: 60,
         description: 'Gel-X is a soft gel nail extension system that uses full-cover gel tips for a lightweight, natural, and long lasting nails in the proper care of the wearer. Includes manicure if needed. Can be filled with builder gel.',
-        motif: ['jelly', 'jelly', 'jelly', 'jelly', 'jelly'],
       },
       {
         id: 'gel-x-fill',
@@ -51,7 +47,6 @@ export const serviceCategories: ServiceCategory[] = [
         price: 55,
         duration: 60,
         description: 'Builder gel is a thick, UV/LED-cured nail gel used to add strength, structure, and length to natural nails. Includes manicure if needed. Can be filled.',
-        motif: ['floral', 'floral', 'floral', 'floral', 'floral'],
       },
       {
         id: 'gel-polish-overlay',
@@ -97,12 +92,6 @@ export const serviceCategories: ServiceCategory[] = [
         priceFrom: true,
         duration: 5,
         description: 'Includes one of the following simple designs: polka dots, French tips, airbrush (ombré), cat-eye, limited blooming gel, limited charms, limited gems, limited line art, or an accent nail on just one finger.',
-        examples: [
-          { src: '/images/nail-art/tier-1/img_5759.webp', alt: 'Soft pink almond nails with a subtle white ombré finish' },
-          { src: '/images/nail-art/tier-1/img_5897.webp', alt: 'Pink nails with a magenta floral accent and delicate white line art' },
-          { src: '/images/nail-art/tier-1/img_6484.webp', alt: 'Bright blue almond nails with small yellow polka dots' },
-          { src: '/images/nail-art/tier-1/img_6483.webp', alt: 'Another view of bright blue nails with yellow polka dots' },
-        ],
         addOn: true,
       },
       { id: 'nail-art-tier-2', name: 'Nail Art Tier 2', price: 10, priceFrom: true, duration: 15, description: 'A step up from Tier 1, with additional design details or nail-art elements.', addOn: true },

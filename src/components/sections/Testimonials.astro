@@ -4,13 +4,11 @@
  * added to `src/data/testimonials.ts`.
  */
 import { testimonials } from '../../data/testimonials';
-import Botanical from '../art/Botanical.astro';
 ---
 
 {
   testimonials.length > 0 && (
     <section class="relative overflow-hidden bg-blush/50 py-24" aria-labelledby="love-notes">
-      <Botanical kind="orchid" class="parallax-slow pointer-events-none absolute -left-10 top-6 h-40 w-40 opacity-50" />
       <div class="px-5 sm:px-10 lg:px-16">
         <p class="eyebrow">Kind words</p>
         <h2 id="love-notes" class="display mt-3 text-[clamp(2.6rem,7vw,4.5rem)]">Love notes</h2>

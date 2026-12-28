@@ -7,7 +7,6 @@ import { navigation, site } from '../../data/site';
 import Wordmark from '../ui/Wordmark.astro';
 import SocialLinks from '../ui/SocialLinks.astro';
 import Icon from '../ui/Icon.astro';
-import Botanical from '../art/Botanical.astro';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -29,7 +28,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <ul class="space-y-3">
           {navigation.map((item) => (
             <li><a href={item.href} class:list={['nav-link group flex items-center gap-3 py-1 font-sans text-[.92rem] tracking-wide', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>
-              <Botanical kind="sparkle" class="nav-star h-2.5 w-2.5 shrink-0 text-orchid" /><span class="link-underline">{item.label}</span>
+              <span class="link-underline">{item.label}</span>
             </a></li>
           ))}
         </ul>
@@ -56,8 +55,6 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   :global(html[data-sidebar='collapsed']) .collapse-btn{right:50%;transform:translateX(50%);top:4.75rem}
   .panel{width:var(--sidebar-w)}
   .nav-link{color:var(--color-botanical)}
-  .nav-star{opacity:0;transform:scale(.4) rotate(-45deg);transition:opacity .35s,transform .45s var(--ease-petal)}
-  .nav-link:hover .nav-star,.nav-link.is-active .nav-star{opacity:1;transform:none}
   .nav-link.is-active{font-weight:600;color:var(--color-orchid-deep)}
 </style>
 <script>

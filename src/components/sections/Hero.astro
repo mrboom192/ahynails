@@ -1,63 +1,33 @@
 ---
 import { site } from '../../data/site';
-import { featuredGallery } from '../../data/gallery';
-import NailArt from '../art/NailArt.astro';
-import Botanical from '../art/Botanical.astro';
 import Icon from '../ui/Icon.astro';
 
-const [a, b, c] = featuredGallery;
 ---
 
 <section class="hero relative overflow-hidden px-5 pb-20 pt-8 sm:px-10 lg:px-16 lg:pb-28 lg:pt-12" aria-labelledby="hero-title">
   <div class="pointer-events-none absolute -right-20 top-0 h-[34rem] w-[34rem] rounded-full bg-blush/70 blur-3xl" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-pistachio/60 blur-3xl" aria-hidden="true"></div>
-  <Botanical kind="lily" class="parallax-fast pointer-events-none absolute -right-24 -top-16 h-[22rem] w-[22rem] opacity-35 sm:h-[30rem] sm:w-[30rem]" />
   <div class="relative mx-auto max-w-7xl">
     <div class="flex items-center justify-between gap-4 border-b border-botanical/15 pb-4">
-      <p class="eyebrow flex items-center gap-2"><Botanical kind="sparkle" class="h-3 w-3 text-orchid" />{site.tagline}</p>
+      <p class="eyebrow flex items-center gap-2">{site.tagline}</p>
       <p class="eyebrow hidden sm:block">One-on-one nail studio · By appointment</p>
     </div>
-    <div class="mt-10 grid items-center gap-12 lg:mt-14 lg:grid-cols-[.88fr_1.12fr] lg:gap-10">
-      <div class="relative z-10 max-w-xl" data-hero-in>
+    <div class="mx-auto mt-12 max-w-4xl py-10 text-center sm:py-16 lg:mt-16 lg:py-20">
+      <div class="relative z-10 mx-auto max-w-4xl" data-hero-in>
         <p class="eyebrow mb-5">A little art, a lot of personality</p>
         <h1 id="hero-title" class="display text-[clamp(4.2rem,9vw,8.3rem)]">Nails that feel <em class="text-orchid-deep">like you.</em></h1>
-        <p class="mt-7 max-w-md text-[.98rem] leading-8 text-charcoal/75">
+        <p class="mx-auto mt-7 max-w-xl text-[.98rem] leading-8 text-charcoal/75">
           {site.headline} Custom Gel-X, structured gel and hand-painted details made for your own kind of pretty.
         </p>
-        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
           <a href="/book" class="btn btn-primary">Book an appointment <Icon name="arrow-up-right" class="h-4 w-4" /></a>
-          <a href="#showcase" class="group inline-flex items-center gap-2 text-sm font-medium text-botanical"><span class="link-underline">Explore the gallery</span><Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></a>
+          <a href="/services" class="group inline-flex items-center gap-2 text-sm font-medium text-botanical"><span class="link-underline">Explore services</span><Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></a>
         </div>
-        <div class="mt-12 flex items-center gap-4 border-t border-botanical/15 pt-5">
-          <div class="flex -space-x-2"><span class="h-8 w-8 rounded-full border-2 border-ivory bg-petal"></span><span class="h-8 w-8 rounded-full border-2 border-ivory bg-sage"></span><span class="h-8 w-8 rounded-full border-2 border-ivory bg-cream"></span></div>
+        <div class="mt-12 border-t border-botanical/15 pt-5">
           <p class="text-xs tracking-wide text-charcoal/60">Thoughtful details. Made by hand. Just for you.</p>
         </div>
       </div>
 
-      <div class="collage relative mx-auto aspect-[1/1.02] w-full max-w-[39rem]" aria-label="Featured nail designs">
-        <div class="absolute inset-[8%_7%_7%_12%] rounded-[48%_48%_3rem_3rem] bg-pistachio/75"></div>
-        <figure class="polaroid absolute left-[3%] top-[4%] w-[54%] -rotate-3" data-hero-in style="--reveal-delay:.15s">
-          <span class="tape -top-3 left-1/2 -translate-x-1/2 rotate-[-3deg]"></span>
-          <div class="aspect-[4/5] overflow-hidden"><NailArt image={a.image} alt={a.alt} motifs={a.motifs} tint="blush" loading="eager" showLabel={false} sizes="(min-width:1024px) 22rem, 55vw" /></div>
-          <figcaption class="absolute bottom-1.5 left-4 script text-2xl text-botanical">{a.title}</figcaption>
-        </figure>
-        <figure class="polaroid absolute right-[1%] top-[12%] w-[43%] rotate-3" data-hero-in style="--reveal-delay:.3s">
-          <span class="tape tape-pink -top-3 right-4 rotate-[8deg]"></span>
-          <div class="aspect-[3/4] overflow-hidden"><NailArt image={b.image} alt={b.alt} motifs={b.motifs} tint="pistachio" loading="eager" showLabel={false} sizes="(min-width:1024px) 17rem, 44vw" /></div>
-          <figcaption class="absolute bottom-1.5 left-4 script text-2xl text-botanical">{b.title}</figcaption>
-        </figure>
-        <figure class="polaroid absolute bottom-[1%] left-[35%] w-[39%] rotate-2" data-hero-in style="--reveal-delay:.45s">
-          <div class="aspect-square overflow-hidden"><NailArt image={c.image} alt={c.alt} motifs={c.motifs} tint="sage" showLabel={false} sizes="(min-width:1024px) 15rem, 40vw" /></div>
-          <figcaption class="absolute bottom-1.5 left-4 script text-2xl text-botanical">{c.title}</figcaption>
-        </figure>
-        <div class="absolute bottom-[10%] left-0 w-[24%] min-w-24 -rotate-6 bg-white p-1.5 pb-3 shadow-xl" data-hero-in style="--reveal-delay:.55s" aria-hidden="true">
-          <div class="aspect-square bg-sage"></div><p class="mt-2 px-1 text-[.5rem] font-semibold uppercase tracking-[.18em] text-charcoal">AHY · 13-0521</p><p class="px-1 font-serif text-sm italic text-charcoal/80">Pistachio</p>
-        </div>
-        <Botanical kind="orchid" class="sway absolute -top-[3%] right-[30%] h-[22%] w-[22%] opacity-90" />
-        <Botanical kind="blossom" class="absolute bottom-[20%] right-[3%] h-[14%] w-[14%] rotate-12" />
-        <p class="script absolute -bottom-5 right-[3%] rotate-[-5deg] text-3xl text-orchid-deep">your next favorite set</p>
-        <p class="placeholder-chip absolute -top-4 left-[6%]">The nail edit · 01</p>
-      </div>
     </div>
   </div>
 </section>

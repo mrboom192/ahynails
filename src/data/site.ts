@@ -53,7 +53,7 @@ export const site = {
 export const navigation = [
   { label: 'Home', href: '/' },
   { label: 'About Amy', href: '/about' },
-  { label: 'Nail Gallery', href: '/gallery' },
+  { label: 'Nail Art Designs', href: '/gallery' },
   { label: 'Services & Prices', href: '/services' },
   { label: 'Booking Policies', href: '/policies' },
   { label: 'Book Appointment', href: '/book' },

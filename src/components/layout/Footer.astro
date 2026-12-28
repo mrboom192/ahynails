@@ -3,14 +3,12 @@ import { navigation, site } from '../../data/site';
 import Wordmark from '../ui/Wordmark.astro';
 import SocialLinks from '../ui/SocialLinks.astro';
 import Icon from '../ui/Icon.astro';
-import Botanical from '../art/Botanical.astro';
 
 const year = new Date().getFullYear();
 const { email, phone, area } = site.contact;
 ---
 
 <footer class="relative overflow-hidden border-t border-botanical/15 bg-cream/40 px-6 pb-10 pt-20 sm:px-10 lg:px-16">
-  <Botanical kind="lily" class="parallax-slow pointer-events-none absolute -right-16 -top-10 h-72 w-72 opacity-40" />
   <div class="relative mx-auto grid max-w-6xl gap-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div>
       <Wordmark size="md" signature />

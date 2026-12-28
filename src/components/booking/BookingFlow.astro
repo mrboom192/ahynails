@@ -16,7 +16,6 @@ import { getSchedulingProvider } from '../../lib/scheduling';
 import DraftNotice from '../ui/DraftNotice.astro';
 import SocialLinks from '../ui/SocialLinks.astro';
 import Icon from '../ui/Icon.astro';
-import Botanical from '../art/Botanical.astro';
 
 const provider = getSchedulingProvider();
 const mainCategories = serviceCategories
@@ -60,7 +59,6 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
     </ol>
 
     <div class="hidden items-center gap-4 rounded-2xl border border-botanical/20 bg-blush/40 p-4" data-inspo-banner>
-      <Botanical kind="blossom" class="h-10 w-10 shrink-0" />
       <p class="text-sm">Inspired by <strong class="font-serif text-lg italic text-botanical" data-inspo-name></strong>. Mention it in your booking notes so Amy can plan your design.</p>
     </div>
 
@@ -147,7 +145,6 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
         </>
       ) : (
         <div class="relative mt-6 overflow-hidden rounded-3xl border border-dashed border-orchid-deep/50 bg-blush/40 p-7 sm:p-9">
-          <Botanical kind="orchid" class="absolute -right-6 -top-6 h-28 w-28 opacity-70" />
           <p class="placeholder-chip">Scheduling not connected</p>
           <h3 class="mt-4 max-w-md font-serif text-3xl leading-tight">Online booking is opening soon</h3>
           <p class="mt-3 max-w-md text-sm leading-relaxed text-charcoal/80">
@@ -163,7 +160,6 @@ const steps = ['Service', 'Extras', 'Policies', 'Date & time'];
   <!-- Summary -->
   <aside class="lg:sticky lg:top-8 lg:self-start" aria-labelledby="summary-title">
     <div class="card-outline relative overflow-hidden p-7">
-      <Botanical kind="sprig" class="pointer-events-none absolute -right-8 -top-6 h-32 w-24 opacity-50" />
       <p class="eyebrow">Your appointment</p>
       <h2 id="summary-title" class="mt-2 font-serif text-3xl">Booking summary</h2>
       <div aria-live="polite">
