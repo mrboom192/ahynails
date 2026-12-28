@@ -91,4 +91,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'square',
     position: '50% 65%',
   },
+  {
+    id: 'alternative-maximalism',
+    title: 'Alternative Maximalism',
+    caption: 'Tier 6 Nail Art',
+    image: '/images/showcase/alternative-maximalism.webp',
+    alt: 'Long translucent and white stiletto nails with elaborate silver chrome line-work, metallic cross charms and sculpted details.',
+    shape: 'square',
+    position: '50% 50%',
+  },
 ];
