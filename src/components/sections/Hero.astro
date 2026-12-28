@@ -1,33 +1,65 @@
 ---
-import { site } from '../../data/site';
 import Icon from '../ui/Icon.astro';
-
 ---
 
-<section class="hero relative overflow-hidden px-5 pb-20 pt-8 sm:px-10 lg:px-16 lg:pb-28 lg:pt-12" aria-labelledby="hero-title">
-  <div class="pointer-events-none absolute -right-20 top-0 h-[34rem] w-[34rem] rounded-full bg-blush/70 blur-3xl" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-pistachio/60 blur-3xl" aria-hidden="true"></div>
-  <div class="relative mx-auto max-w-7xl">
-    <div class="flex items-center justify-between gap-4 border-b border-botanical/15 pb-4">
-      <p class="eyebrow flex items-center gap-2">{site.tagline}</p>
-      <p class="eyebrow hidden sm:block">One-on-one appointments</p>
-    </div>
-    <div class="coquette-panel mx-auto mt-12 max-w-4xl text-center lg:mt-16">
-      <div class="relative z-10 mx-auto max-w-4xl" data-hero-in>
-        <p class="eyebrow mb-5 flex items-center justify-center gap-2"><span class="coquette-heading-mark" aria-hidden="true">♡</span>A little art, a lot of personality<span class="coquette-heading-mark" aria-hidden="true">♡</span></p>
-        <h1 id="hero-title" class="display text-[clamp(3.35rem,8vw,7rem)]">Nails that feel <em class="text-orchid-deep">like you.</em></h1>
-        <p class="mx-auto mt-7 max-w-xl text-[.98rem] leading-8 text-charcoal/75">
-          {site.headline} Custom Gel-X, structured gel and hand-painted details made for your own kind of pretty.
-        </p>
-        <div class="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-          <a href="/book" class="btn btn-primary">Book an appointment <Icon name="arrow-up-right" class="h-4 w-4" /></a>
-          <a href="/services" class="group inline-flex items-center gap-2 text-sm font-medium text-botanical"><span class="link-underline">Explore services</span><Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></a>
-        </div>
-        <div class="mt-12 border-t border-botanical/15 pt-5">
-          <p class="text-xs tracking-wide text-charcoal/60">Thoughtful details. Made by hand. Just for you.</p>
-        </div>
+<section class="hero relative isolate overflow-hidden px-5 pb-8 pt-8 sm:px-10 lg:px-16 lg:py-16" aria-labelledby="hero-title">
+  <img src="/images/hero/nail-hero.webp" alt="" aria-hidden="true" width="1200" height="1376" fetchpriority="high" class="hero-photo absolute inset-0 -z-10 h-full w-full object-cover" />
+  <div class="hero-content relative mx-auto flex max-w-7xl items-end justify-center lg:items-center lg:justify-end">
+    <div class="hero-card coquette-panel w-full max-w-lg text-center" data-hero-in>
+      <h1 id="hero-title" class="hero-logo script text-botanical" aria-label="AHYNAILS">AhyNails</h1>
+      <div class="mt-7 flex flex-col items-center justify-center gap-4">
+        <a href="/book" class="btn btn-primary">Book an appointment <Icon name="arrow-up-right" class="h-4 w-4" /></a>
+        <a href="/services" class="group inline-flex items-center gap-2 text-sm font-medium text-botanical"><span class="link-underline">Explore services</span><Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></a>
       </div>
-
+      <a href="#booking-policies" class="policy-link mt-8 inline-flex flex-col items-center gap-2 text-sm font-medium text-orchid-deep">
+        <span>Please read all policies before booking&lt;3</span>
+        <Icon name="arrow-right" class="h-5 w-5 rotate-90" />
+      </a>
     </div>
   </div>
 </section>
+
+<style>
+  .hero-photo {
+    object-position: center 58%;
+  }
+  .hero-content {
+    padding-top: clamp(14rem, 63vw, 24rem);
+  }
+  .hero-card {
+    background-color: rgb(251 248 245 / .93);
+    padding-block: clamp(3rem, 6vw, 4.25rem);
+    box-shadow: inset 0 0 0 4px rgb(255 255 255 / .48),
+                inset 0 0 0 5px rgb(238 189 202 / .65),
+                0 12px 44px rgb(57 75 57 / .18);
+  }
+  .hero-logo {
+    font-size: clamp(3.35rem, 10vw, 6rem);
+    line-height: 1.15;
+    white-space: nowrap;
+    text-wrap: nowrap;
+    padding-inline: .1em;
+  }
+  .policy-link:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (min-width: 1024px) {
+    .hero-content {
+      padding-top: 0;
+      min-height: 35rem;
+    }
+    .hero-photo {
+      object-position: center 62%;
+    }
+  }
+  @media (max-width: 360px) {
+    .hero-logo {
+      font-size: 2.95rem;
+    }
+    .hero-card .btn {
+      white-space: normal;
+      padding-inline: 1rem;
+    }
+  }
+</style>
