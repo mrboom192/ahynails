@@ -100,4 +100,13 @@ export const featuredPhotos: ShowcaseItem[] = [
     shape: 'square',
     position: '50% 50%',
   },
+  {
+    id: 'pink-cybersigilism',
+    title: 'Pink Cybersigilism',
+    caption: 'Tier 6 Nail Art | Semi-Freestyle',
+    image: '/images/showcase/pink-cybersigilism.webp',
+    alt: 'Long white stiletto nails featuring intricate hot pink cybersigilism line art and small pearl accents.',
+    shape: 'square',
+    position: '50% 58%',
+  },
 ];
