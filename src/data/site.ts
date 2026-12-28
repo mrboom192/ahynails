@@ -54,7 +54,6 @@ export const site = {
 export const navigation = [
   { label: 'Home', href: '/' },
   { label: 'About Me', href: '/about' },
-  { label: 'Nail Art Designs', href: '/gallery' },
   { label: 'Services & Prices', href: '/services' },
   { label: 'Nail Art Tiers & Add-Ons', href: '/nail-art-tiers' },
   { label: 'Booking Policies', href: '/policies' },
